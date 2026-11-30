@@ -3,71 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصّة المناهج التفاعلية - الصف السادس الابتدائي</title>
+    <title>منصّة المناهج التفاعلية</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             font-family: 'Segoe UI', Tahoma, sans-serif;
             color: #fff;
             margin: 0;
-            padding: 40px 0;
+            padding: 48px 0;
         }
 
         .container {
-            max-width: 1100px;
-            padding: 20px;
-            text-align: center;
+            max-width: 1140px;
+            padding: 0 20px;
         }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin: 36px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+            .section-title i {
+                color: #38bdf8;
+            }
 
         .card-menu {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 20px;
-            padding: 30px;
-            transition: 0.3s;
+            padding: 28px 24px;
+            transition: all 0.3s ease;
             text-decoration: none;
-            color: white;
-            display: block;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
             height: 100%;
+            position: relative;
         }
 
-        .card-menu:hover {
-            transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #38bdf8;
-            color: white;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            .card-menu:hover {
+                transform: translateY(-8px);
+                background: rgba(255, 255, 255, 0.1);
+                border-color: #38bdf8;
+                color: #fff;
+                box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+            }
+
+            .card-menu.featured-2nd:hover {
+                border-color: #34d399;
+            }
+
+        .grade-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
         }
+
+            .grade-badge.badge-2nd {
+                background: rgba(52, 211, 153, 0.16);
+                color: #6ee7b7;
+                border-color: rgba(52, 211, 153, 0.35);
+            }
 
         .icon-box {
-            font-size: 3rem;
-            margin-bottom: 20px;
+            font-size: 2.85rem;
+            margin-bottom: 18px;
             color: #38bdf8;
         }
 
         .icon-box-math {
-            color: #fbbf24; /* لون مميز لتطبيق الرياضيات التفاعلي */
+            color: #fbbf24;
+        }
+
+        .icon-box-en2 {
+            color: #34d399;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1 class="fw-bold mb-3">منصّة المناهج التعليمية التفاعلية</h1>
-        <p class="text-white-50 mb-5 fs-5">الصف السادس الابتدائي - شروحات وتمارين تعمل بدون إنترنت</p>
+        <div class="text-center mb-4">
+            <h1 class="fw-bold mb-2">منصّة المناهج التعليمية التفاعلية</h1>
+            <p class="text-white-50 mb-0 fs-5">تطبيقات وألعاب وتمارين تفاعلية تعمل محلياً وبدون إنترنت</p>
+        </div>
 
+        <!-- الصف الثاني الابتدائي -->
+        <div class="section-title">
+            <i class="fas fa-shapes"></i>
+            <span>الصف الثاني الابتدائي</span>
+        </div>
+        <div class="row g-4 justify-content-start">
+            <div class="col-md-6 col-lg-4">
+                <a href="2nd/En.html" class="card-menu featured-2nd">
+                    <span class="grade-badge badge-2nd">الصف الثاني • ف1</span>
+                    <div class="icon-box icon-box-en2"><i class="fas fa-spell-check"></i></div>
+                    <h3 class="fw-bold fs-4 mb-2">إنجليزية الصف الثاني - الفصل الأول</h3>
+                    <p class="text-white-50 m-0 fs-6">بطاقات مصورة، نطق صوتي، ألعاب تفاعلية وحفظ التقدم</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- الصف السادس الابتدائي -->
+        <div class="section-title">
+            <i class="fas fa-graduation-cap"></i>
+            <span>الصف السادس الابتدائي</span>
+        </div>
         <div class="row g-4 justify-content-center">
             <!-- رابط تطبيق الرياضيات التفاعلي الجديد -->
             <div class="col-md-6 col-lg-3">
                 <a href="Math/code_artifact.html" class="card-menu">
+                    <span class="grade-badge">الصف السادس</span>
                     <div class="icon-box icon-box-math"><i class="fas fa-gamepad"></i></div>
-                    <h3 class="fw-bold fs-4">تمارين الرياضيات التفاعلية</h3>
+                    <h3 class="fw-bold fs-4 mb-2">تمارين الرياضيات التفاعلية</h3>
                     <p class="text-white-50 m-0 fs-6">ألعاب، تحديات جماعية، بنك أسئلة شروحات وعجلة الحظ</p>
                 </a>
             </div>
@@ -75,8 +141,9 @@
             <!-- رابط منهاج الرياضيات الأساسي -->
             <div class="col-md-6 col-lg-3">
                 <a href="The6Th/index.html" class="card-menu">
+                    <span class="grade-badge">الصف السادس</span>
                     <div class="icon-box"><i class="fas fa-calculator"></i></div>
-                    <h3 class="fw-bold fs-4">منهاج الرياضيات</h3>
+                    <h3 class="fw-bold fs-4 mb-2">منهاج الرياضيات</h3>
                     <p class="text-white-50 m-0 fs-6">الأنظمة والأعداد، الهندسة، الأشكال الرباعية، والحجوم</p>
                 </a>
             </div>
@@ -84,8 +151,9 @@
             <!-- رابط مادة اللغة الإنجليزية -->
             <div class="col-md-6 col-lg-3">
                 <a href="English6Th/index.html" class="card-menu">
+                    <span class="grade-badge">الصف السادس</span>
                     <div class="icon-box"><i class="fas fa-language"></i></div>
-                    <h3 class="fw-bold fs-4">منهاج اللغة الإنجليزية</h3>
+                    <h3 class="fw-bold fs-4 mb-2">منهاج اللغة الإنجليزية</h3>
                     <p class="text-white-50 m-0 fs-6">Student’s Book, Units, Vocabulary & Grammar</p>
                 </a>
             </div>
@@ -93,8 +161,9 @@
             <!-- رابط مادة العلوم -->
             <div class="col-md-6 col-lg-3">
                 <a href="Sciences/index.html" class="card-menu">
+                    <span class="grade-badge">الصف السادس</span>
                     <div class="icon-box"><i class="fas fa-flask"></i></div>
-                    <h3 class="fw-bold fs-4">منهاج العلوم</h3>
+                    <h3 class="fw-bold fs-4 mb-2">منهاج العلوم</h3>
                     <p class="text-white-50 m-0 fs-6">التجارب، الكائنات الحية، الطاقة، والبيئة</p>
                 </a>
             </div>

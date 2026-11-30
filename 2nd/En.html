@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم الإنجليزية الممتع - الصف الثاني الابتدائي</title>
+  <!-- تحميل خط تجوال لدعم النصوص العربية بشكل جميل وواضح -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            sunny: '#FFD166',
+            coral: '#FF6B6B',
+            mint: '#06D6A0',
+            skyplay: '#4EA8DE',
+            grape: '#845EC2',
+            cream: '#FFFDF7',
+            sand: '#FFF3D6',
+          },
+          boxShadow: {
+            toy: '0 6px 0 rgba(30, 41, 59, 0.14)',
+            toyLg: '0 10px 0 rgba(30, 41, 59, 0.16)',
+            toyPress: '0 2px 0 rgba(30, 41, 59, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 209, 102, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(78, 168, 222, 0.28) 0%, transparent 34%),
+        radial-gradient(circle at 85% 85%, rgba(6, 214, 160, 0.25) 0%, transparent 36%),
+        radial-gradient(circle at 15% 88%, rgba(255, 107, 107, 0.22) 0%, transparent 35%),
+        #FFFDF7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* أزرار بأسلوب ألعاب الأطفال المجسمة */
+    .btn-toy {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 1, 1), box-shadow 0.14s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-toy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-toy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    .card-toy {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 1, 1), box-shadow 0.2s ease;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.11);
+    }
+    .card-toy:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 11px 0 rgba(15, 23, 42, 0.13);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82); }
+      70% { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 1, 1) forwards;
+    }
+
+    @keyframes wobbleWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .wobble-wrong {
+      animation: wobbleWrong 0.42s ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(6, 214, 160, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(6, 214, 160, 0); }
+    }
+    .speaking-pulse {
+      animation: pulseGlow 1.1s infinite;
+    }
+
+    /* قصاصات الاحتفال والنجوم المتطايرة */
+    .confetti-piece {
+      position: fixed;
+      top: -24px;
+      z-index: 90;
+      pointer-events: none;
+      animation: confettiFall var(--dur, 2.2s) linear forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(var(--rot, 540deg)) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* إخفاء شريط التمرير مع الحفاظ على الوظيفة للأجهزة الصغيرة */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-sunny selection:text-slate-900">
+  <!-- طبقة الاحتفال بالنجوم والقصاصات -->
+  <div id="celebrationLayer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- شريط إشعارات لطيف بديل عن alert و confirm -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden max-w-md w-[92%]">
+    <div id="toastInner" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border-2 border-sunny">
+      <div class="flex items-center gap-2.5">
+        <span id="toastIcon" class="text-2xl">✨</span>
+        <p id="toastMessage" class="font-bold text-sm sm:text-base leading-snug"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-extrabold px-2 py-1 rounded-lg">✕</button>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد مخصصة لتصفير التقدم -->
+  <div id="resetModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-4 border-sunny shadow-toyLg pop-in text-center">
+      <div class="text-5xl mb-3">🔄</div>
+      <h3 class="text-xl font-black text-slate-800 mb-2">هل تريد البدء من جديد؟</h3>
+      <p class="text-slate-600 font-medium text-sm mb-6">سيتم إعادة ضبط النجوم وسلسلة الإجابات الصحيحة والبطاقات المتقنة إلى الصفر.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeResetModal()" class="btn-toy flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 px-4 rounded-2xl">
+          تراجع
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="btn-toy flex-1 bg-coral hover:bg-red-500 text-white font-extrabold py-3 px-4 rounded-2xl">
+          نعم، ابدأ من جديد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- الترويسة العلوية المبهجة -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-6 border-4 border-sunny shadow-toy mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- الشعار والعنوان -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sunny via-amber-300 to-coral flex items-center justify-center text-3xl sm:text-4xl shadow-toy float-slow shrink-0 border-2 border-white">
+            🦉
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-skyplay/15 text-sky-800 px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold mb-1">
+              <span>📚</span>
+              <span>الصف الثاني الابتدائي • الفصل الأول</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              عالم الإنجليزية الممتع
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+              تعلّم الكلمات بالصور والصوت واللعب الممتع خطوة بخطوة!
+            </p>
+          </div>
+        </div>
+
+        <!-- عدادات النجوم والسلسلة وإدارة البيانات -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3">
+          <!-- عداد النجوم -->
+          <div class="flex items-center gap-2 bg-amber-50 border-2 border-sunny px-3.5 py-2 rounded-2xl shadow-xs">
+            <span class="text-2xl">⭐</span>
+            <div>
+              <div class="text-[11px] font-bold text-amber-800 leading-none">نجومي</div>
+              <div id="starsCount" class="text-lg sm:text-xl font-black text-amber-600 leading-tight">0</div>
+            </div>
+          </div>
+
+          <!-- عداد السلسلة المتتالية -->
+          <div class="flex items-center gap-2 bg-emerald-50 border-2 border-mint px-3.5 py-2 rounded-2xl shadow-xs">
+            <span class="text-2xl">🔥</span>
+            <div>
+              <div class="text-[11px] font-bold text-emerald-800 leading-none">سلسلة الفوز</div>
+              <div id="streakCount" class="text-lg sm:text-xl font-black text-emerald-600 leading-tight">0</div>
+            </div>
+          </div>
+
+          <!-- عداد الكلمات المتقنة -->
+          <div class="flex items-center gap-2 bg-sky-50 border-2 border-skyplay px-3.5 py-2 rounded-2xl shadow-xs">
+            <span class="text-2xl">🏅</span>
+            <div>
+              <div class="text-[11px] font-bold text-sky-800 leading-none">إتقان الكلمات</div>
+              <div id="masteredCount" class="text-lg sm:text-xl font-black text-sky-700 leading-tight">0/0</div>
+            </div>
+          </div>
+
+          <!-- أزرار حفظ واستيراد وتصدير وإعادة ضبط -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="exportProgressJSON()" title="تصدير التقدم كملف JSON" class="btn-toy bg-skyplay hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl flex items-center gap-1">
+              <span>⬇️</span>
+              <span class="hidden sm:inline">تصدير</span>
+            </button>
+            <button type="button" onclick="triggerImportJSON()" title="استيراد تقدم من ملف JSON" class="btn-toy bg-grape hover:bg-purple-600 text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl flex items-center gap-1">
+              <span>⬆️</span>
+              <span class="hidden sm:inline">استيراد</span>
+            </button>
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" onchange="handleImportJSON(event)" />
+            <button type="button" onclick="openResetModal()" title="إعادة ضبط التقدم" class="btn-toy bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl">
+              🔄
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم العام -->
+      <div class="mt-4 pt-3.5 border-t-2 border-dashed border-amber-200">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+          <span id="rankBadge">🌱 بطل مبتدئ في الإنجليزية</span>
+          <span id="overallProgressText">0% مكتمل</span>
+        </div>
+        <div class="w-full h-4 bg-amber-100 rounded-full overflow-hidden p-0.5 border border-amber-300">
+          <div id="overallProgressBar" class="h-full bg-gradient-to-l from-mint via-skyplay to-grape rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- التنقل بين الأقسام والألعاب -->
+    <nav aria-label="أقسام التطبيق والألعاب" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-5">
+      <button type="button" id="tab-flashcards" onclick="switchMode('flashcards')" class="nav-tab btn-toy bg-sunny text-slate-900 font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 border-amber-400">
+        <span class="text-xl">🃏</span>
+        <span>البطاقات المصورة</span>
+      </button>
+      <button type="button" id="tab-match" onclick="switchMode('match')" class="nav-tab btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 border-slate-200">
+        <span class="text-xl">🎯</span>
+        <span>لعبة ١: اصطد الكلمة</span>
+      </button>
+      <button type="button" id="tab-builder" onclick="switchMode('builder')" class="nav-tab btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 border-slate-200">
+        <span class="text-xl">🧩</span>
+        <span>لعبة ٢: بنّاء الكلمات</span>
+      </button>
+      <button type="button" id="tab-counting" onclick="switchMode('counting')" class="nav-tab btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 border-slate-200">
+        <span class="text-xl">🔢</span>
+        <span>لعبة ٣: كم العدد واللون؟</span>
+      </button>
+    </nav>
+
+    <!-- فلتر الوحدات الدراسية -->
+    <section aria-label="تصفية حسب الوحدة الدراسية" class="bg-white/90 rounded-3xl p-3 sm:p-4 border-2 border-amber-200 shadow-xs mb-6">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span class="text-xs sm:text-sm font-extrabold text-slate-700 flex items-center gap-1.5">
+          <span>🗂️</span>
+          <span>اختر الوحدة الدراسية (الفصل الأول):</span>
+        </span>
+        <span id="unitWordCountBadge" class="text-xs font-extrabold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+          جميع الوحدات
+        </span>
+      </div>
+      <div id="unitFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- يتم توليد أزرار الوحدات ديناميكياً -->
+      </div>
+    </section>
+
+    <!-- محتوى القسم النشط -->
+    <main id="appContent" class="min-h-[420px]">
+      <!-- يُعرض هنا إما البطاقات المصورة أو إحدى الألعاب الثلاث -->
+    </main>
+
+    <!-- تذييل لطيف ومشجع -->
+    <footer class="mt-8 text-center text-xs sm:text-sm text-slate-500 font-bold pb-4">
+      <p>🌟 استمع جيداً، كرّر بصوت واضح، واجمع النجوم في رحلتك الممتعة مع اللغة الإنجليزية!</p>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. بيانات المنهج المصورة (الصف الثاني الابتدائي - الفصل الأول)
+     * تشمل: التحيات والأدوات المدرسية، الألوان والأشكال، الأرقام 1-10،
+     * العائلة والمنزل، والحيوانات والطبيعة.
+     * ============================================================================
+     */
+    const UNITS = [
+      { id: 'all', label: 'كل الوحدات', icon: '🌈' },
+      { id: 'classroom', label: 'التحيات والصف', icon: '🎒' },
+      { id: 'colors_shapes', label: 'الألوان والأشكال', icon: '🎨' },
+      { id: 'numbers', label: 'الأرقام (1-10)', icon: '🔢' },
+      { id: 'family_home', label: 'العائلة والمنزل', icon: '🏡' },
+      { id: 'animals_nature', label: 'الحيوانات والطبيعة', icon: '🐾' },
+    ];
+
+    const VOCABULARY = [
+      // --- الوحدة 1: التحيات والأدوات المدرسية ---
+      {
+        id: 'hello',
+        unit: 'classroom',
+        english: 'Hello',
+        arabic: 'مرحباً / أهلاً',
+        phonetic: 'هَلّو',
+        phrase: 'Hello, friend!',
+        phraseAr: 'مرحباً يا صديقي!',
+        artType: 'hello',
+        accentColor: '#4EA8DE'
+      },
+      {
+        id: 'book',
+        unit: 'classroom',
+        english: 'Book',
+        arabic: 'كتاب',
+        phonetic: 'بوك',
+        phrase: 'Open the book.',
+        phraseAr: 'افتح الكتاب.',
+        artType: 'book',
+        accentColor: '#FF6B6B'
+      },
+      {
+        id: 'pen',
+        unit: 'classroom',
+        english: 'Pen',
+        arabic: 'قلم حبر',
+        phonetic: 'بِن',
+        phrase: 'This is a pen.',
+        phraseAr: 'هذا قلم حبر.',
+        artType: 'pen',
+        accentColor: '#845EC2'
+      },
+      {
+        id: 'bag',
+        unit: 'classroom',
+        english: 'Bag',
+        arabic: 'حقيبة مدرسية',
+        phonetic: 'باغ',
+        phrase: 'My school bag.',
+        phraseAr: 'حقيبتي المدرسية.',
+        artType: 'bag',
+        accentColor: '#FF9F1C'
+      },
+      {
+        id: 'teacher',
+        unit: 'classroom',
+        english: 'Teacher',
+        arabic: 'معلم / معلمة',
+        phonetic: 'تيتشَر',
+        phrase: 'Good morning, teacher!',
+        phraseAr: 'صباح الخير يا معلمي!',
+        artType: 'teacher',
+        accentColor: '#06D6A0'
+      },
+
+      // --- الوحدة 2: الألوان والأشكال ---
+      {
+        id: 'red',
+        unit: 'colors_shapes',
+        english: 'Red',
+        arabic: 'أحمر',
+        phonetic: 'رِد',
+        phrase: 'A red apple.',
+        phraseAr: 'تفاحة حمراء.',
+        artType: 'color_red',
+        colorName: 'أحمر',
+        accentColor: '#EF4444'
+      },
+      {
+        id: 'blue',
+        unit: 'colors_shapes',
+        english: 'Blue',
+        arabic: 'أزرق',
+        phonetic: 'بلو',
+        phrase: 'The blue sky.',
+        phraseAr: 'السماء الزرقاء.',
+        artType: 'color_blue',
+        colorName: 'أزرق',
+        accentColor: '#3B82F6'
+      },
+      {
+        id: 'yellow',
+        unit: 'colors_shapes',
+        english: 'Yellow',
+        arabic: 'أصفر',
+        phonetic: 'يَلّو',
+        phrase: 'A yellow star.',
+        phraseAr: 'نجمة صفراء.',
+        artType: 'color_yellow',
+        colorName: 'أصفر',
+        accentColor: '#F59E0B'
+      },
+      {
+        id: 'green',
+        unit: 'colors_shapes',
+        english: 'Green',
+        arabic: 'أخضر',
+        phonetic: 'غرين',
+        phrase: 'A green leaf.',
+        phraseAr: 'ورقة خضراء.',
+        artType: 'color_green',
+        colorName: 'أخضر',
+        accentColor: '#10B981'
+      },
+      {
+        id: 'circle',
+        unit: 'colors_shapes',
+        english: 'Circle',
+        arabic: 'دائرة',
+        phonetic: 'سِركِل',
+        phrase: 'A round circle.',
+        phraseAr: 'دائرة مستديرة.',
+        artType: 'shape_circle',
+        accentColor: '#EC4899'
+      },
+      {
+        id: 'star',
+        unit: 'colors_shapes',
+        english: 'Star',
+        arabic: 'نجمة',
+        phonetic: 'ستار',
+        phrase: 'Shiny star!',
+        phraseAr: 'نجمة لامعة!',
+        artType: 'shape_star',
+        accentColor: '#FBBF24'
+      },
+
+      // --- الوحدة 3: الأرقام (1-10) ---
+      {
+        id: 'one',
+        unit: 'numbers',
+        english: 'One',
+        arabic: 'واحد (١)',
+        phonetic: 'وَن',
+        phrase: 'One sun.',
+        phraseAr: 'شمس واحدة.',
+        artType: 'num_1',
+        numericValue: 1,
+        accentColor: '#FF6B6B'
+      },
+      {
+        id: 'two',
+        unit: 'numbers',
+        english: 'Two',
+        arabic: 'اثنان (٢)',
+        phonetic: 'تو',
+        phrase: 'Two eyes.',
+        phraseAr: 'عينان اثنتان.',
+        artType: 'num_2',
+        numericValue: 2,
+        accentColor: '#4EA8DE'
+      },
+      {
+        id: 'three',
+        unit: 'numbers',
+        english: 'Three',
+        arabic: 'ثلاثة (٣)',
+        phonetic: 'ثري',
+        phrase: 'Three birds.',
+        phraseAr: 'ثلاثة عصافير.',
+        artType: 'num_3',
+        numericValue: 3,
+        accentColor: '#06D6A0'
+      },
+      {
+        id: 'four',
+        unit: 'numbers',
+        english: 'Four',
+        arabic: 'أربعة (٤)',
+        phonetic: 'فور',
+        phrase: 'Four apples.',
+        phraseAr: 'أربع تفاحات.',
+        artType: 'num_4',
+        numericValue: 4,
+        accentColor: '#845EC2'
+      },
+      {
+        id: 'five',
+        unit: 'numbers',
+        english: 'Five',
+        arabic: 'خمسة (٥)',
+        phonetic: 'فايف',
+        phrase: 'Five fingers.',
+        phraseAr: 'خمسة أصابع.',
+        artType: 'num_5',
+        numericValue: 5,
+        accentColor: '#F59E0B'
+      },
+      {
+        id: 'ten',
+        unit: 'numbers',
+        english: 'Ten',
+        arabic: 'عشرة (١٠)',
+        phonetic: 'تِن',
+        phrase: 'Ten stars.',
+        phraseAr: 'عشر نجوم.',
+        artType: 'num_10',
+        numericValue: 10,
+        accentColor: '#EC4899'
+      },
+
+      // --- الوحدة 4: العائلة والمنزل ---
+      {
+        id: 'mother',
+        unit: 'family_home',
+        english: 'Mother',
+        arabic: 'أمّي',
+        phonetic: 'ماذَر',
+        phrase: 'I love my mother.',
+        phraseAr: 'أنا أحب أمي.',
+        artType: 'mother',
+        accentColor: '#F472B6'
+      },
+      {
+        id: 'father',
+        unit: 'family_home',
+        english: 'Father',
+        arabic: 'أبي',
+        phonetic: 'فاذَر',
+        phrase: 'This is my father.',
+        phraseAr: 'هذا أبي.',
+        artType: 'father',
+        accentColor: '#38BDF8'
+      },
+      {
+        id: 'house',
+        unit: 'family_home',
+        english: 'House',
+        arabic: 'منزل / بيت',
+        phonetic: 'هاوس',
+        phrase: 'Welcome to my house.',
+        phraseAr: 'أهلاً بك في منزلي.',
+        artType: 'house',
+        accentColor: '#FB923C'
+      },
+      {
+        id: 'door',
+        unit: 'family_home',
+        english: 'Door',
+        arabic: 'باب',
+        phonetic: 'دور',
+        phrase: 'Knock on the door.',
+        phraseAr: 'اطرق الباب.',
+        artType: 'door',
+        accentColor: '#A16207'
+      },
+
+      // --- الوحدة 5: الحيوانات والطبيعة ---
+      {
+        id: 'cat',
+        unit: 'animals_nature',
+        english: 'Cat',
+        arabic: 'قطة',
+        phonetic: 'كات',
+        phrase: 'The cat says meow!',
+        phraseAr: 'القطة تقول مواء!',
+        artType: 'cat',
+        accentColor: '#F97316'
+      },
+      {
+        id: 'bird',
+        unit: 'animals_nature',
+        english: 'Bird',
+        arabic: 'عصفور',
+        phonetic: 'بِرد',
+        phrase: 'A little bird.',
+        phraseAr: 'عصفور صغير.',
+        artType: 'bird',
+        accentColor: '#0EA5E9'
+      },
+      {
+        id: 'tree',
+        unit: 'animals_nature',
+        english: 'Tree',
+        arabic: 'شجرة',
+        phonetic: 'تري',
+        phrase: 'A tall green tree.',
+        phraseAr: 'شجرة خضراء عالية.',
+        artType: 'tree',
+        accentColor: '#16A34A'
+      },
+      {
+        id: 'sun',
+        unit: 'animals_nature',
+        english: 'Sun',
+        arabic: 'شمس',
+        phonetic: 'صَن',
+        phrase: 'The sun is bright.',
+        phraseAr: 'الشمس مشرقة.',
+        artType: 'sun',
+        accentColor: '#EAB308'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. رسومات SVG مبهجة ومصممة خصيصاً للأطفال لكل كلمة
+     * ============================================================================
+     */
+    function renderWordSVG(artType, sizeClass = 'w-28 h-28') {
+      const svgs = {
+        hello: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#E0F2FE"/>
+            <circle cx="60" cy="56" r="24" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+            <circle cx="52" cy="52" r="3" fill="#1E293B"/>
+            <circle cx="68" cy="52" r="3" fill="#1E293B"/>
+            <path d="M51 62 Q60 70 69 62" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+            <path d="M84 42 Q96 32 94 20" stroke="#4EA8DE" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M90 50 Q104 45 104 34" stroke="#4EA8DE" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="103" text-anchor="middle" fill="#0369A1" font-size="14" font-weight="900">Hi!</text>
+          </svg>`,
+        book: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEE2E2"/>
+            <path d="M26 36 Q43 32 60 40 L60 88 Q43 80 26 84 Z" fill="#FFFFFF" stroke="#EF4444" stroke-width="3.5"/>
+            <path d="M94 36 Q77 32 60 40 L60 88 Q77 80 94 84 Z" fill="#FFFBEB" stroke="#EF4444" stroke-width="3.5"/>
+            <line x1="34" y1="50" x2="52" y2="52" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="34" y1="60" x2="52" y2="62" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="68" y1="52" x2="86" y2="50" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="68" y1="62" x2="86" y2="60" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+        pen: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#F3E8FF"/>
+            <g transform="rotate(-38 60 60)">
+              <rect x="48" y="24" width="24" height="58" rx="6" fill="#845EC2" stroke="#4C1D95" stroke-width="3"/>
+              <rect x="48" y="34" width="24" height="8" fill="#FFD166"/>
+              <polygon points="48,82 72,82 60,100" fill="#FDE68A" stroke="#4C1D95" stroke-width="3"/>
+              <circle cx="60" cy="96" r="3" fill="#4C1D95"/>
+            </g>
+          </svg>`,
+        bag: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEF3C7"/>
+            <path d="M44 38 C44 24 76 24 76 38" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+            <rect x="32" y="38" width="56" height="54" rx="14" fill="#F59E0B" stroke="#92400E" stroke-width="3.5"/>
+            <rect x="40" y="58" width="40" height="24" rx="8" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+            <circle cx="60" cy="66" r="4" fill="#FFFBEB"/>
+          </svg>`,
+        teacher: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#D1FAE5"/>
+            <rect x="24" y="24" width="72" height="44" rx="8" fill="#065F46" stroke="#10B981" stroke-width="3"/>
+            <text x="60" y="51" text-anchor="middle" fill="#A7F3D0" font-size="16" font-weight="bold">A B C</text>
+            <circle cx="60" cy="80" r="14" fill="#FDE68A" stroke="#047857" stroke-width="2.5"/>
+            <path d="M40 104 C40 93 80 93 80 104" fill="#059669"/>
+          </svg>`,
+        color_red: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEE2E2"/>
+            <circle cx="60" cy="64" r="30" fill="#EF4444" stroke="#991B1B" stroke-width="3.5"/>
+            <path d="M60 34 Q66 20 76 24" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="48" cy="52" rx="7" ry="4" transform="rotate(-25 48 52)" fill="#FCA5A5"/>
+          </svg>`,
+        color_blue: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#DBEAFE"/>
+            <path d="M60 24 C60 24 32 56 32 72 A28 28 0 0 0 88 72 C88 56 60 24 60 24 Z" fill="#3B82F6" stroke="#1E40AF" stroke-width="3.5"/>
+            <circle cx="48" cy="68" r="5" fill="#93C5FD"/>
+          </svg>`,
+        color_yellow: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEF9C3"/>
+            <circle cx="60" cy="60" r="24" fill="#FACC15" stroke="#CA8A04" stroke-width="3.5"/>
+            <g stroke="#EAB308" stroke-width="4" stroke-linecap="round">
+              <line x1="60" y1="20" x2="60" y2="29"/><line x1="60" y1="91" x2="60" y2="100"/>
+              <line x1="20" y1="60" x2="29" y2="60"/><line x1="91" y1="60" x2="100" y2="60"/>
+              <line x1="32" y1="32" x2="38" y2="38"/><line x1="82" y1="82" x2="88" y2="88"/>
+              <line x1="88" y1="32" x2="82" y2="38"/><line x1="38" y1="82" x2="32" y2="88"/>
+            </g>
+          </svg>`,
+        color_green: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#DCFCE7"/>
+            <path d="M32 78 C30 44 58 28 88 32 C86 64 68 84 32 78 Z" fill="#22C55E" stroke="#15803D" stroke-width="3.5"/>
+            <path d="M26 88 Q52 68 76 44" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+        shape_circle: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FCE7F3"/>
+            <circle cx="60" cy="60" r="32" fill="#EC4899" stroke="#9D174D" stroke-width="4"/>
+            <circle cx="48" cy="48" r="6" fill="#FBCFE8"/>
+          </svg>`,
+        shape_star: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEF3C7"/>
+            <polygon points="60,22 71,46 97,49 78,67 83,93 60,80 37,93 42,67 23,49 49,46" fill="#FBBF24" stroke="#B45309" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>`,
+        num_1: renderNumberBadgeSVG(1, '#FF6B6B', '#FEE2E2', '☀️'),
+        num_2: renderNumberBadgeSVG(2, '#4EA8DE', '#E0F2FE', '👀'),
+        num_3: renderNumberBadgeSVG(3, '#06D6A0', '#D1FAE5', '🐦'),
+        num_4: renderNumberBadgeSVG(4, '#845EC2', '#F3E8FF', '🍎'),
+        num_5: renderNumberBadgeSVG(5, '#F59E0B', '#FEF3C7', '✋'),
+        num_10: renderNumberBadgeSVG(10, '#EC4899', '#FCE7F3', '⭐'),
+        mother: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FCE7F3"/>
+            <path d="M36 56 C36 32 84 32 84 56 L86 78 L34 78 Z" fill="#EC4899"/>
+            <circle cx="60" cy="56" r="18" fill="#FDE68A" stroke="#9D174D" stroke-width="2.5"/>
+            <circle cx="54" cy="54" r="2.5" fill="#1E293B"/>
+            <circle cx="66" cy="54" r="2.5" fill="#1E293B"/>
+            <path d="M54 62 Q60 67 66 62" stroke="#BE185D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M38 102 C38 84 82 84 82 102" fill="#F472B6" stroke="#9D174D" stroke-width="2.5"/>
+          </svg>`,
+        father: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#E0F2FE"/>
+            <path d="M41 48 C41 34 79 34 79 48" fill="#334155"/>
+            <circle cx="60" cy="56" r="18" fill="#FDE68A" stroke="#1E3A8A" stroke-width="2.5"/>
+            <circle cx="54" cy="54" r="2.5" fill="#1E293B"/>
+            <circle cx="66" cy="54" r="2.5" fill="#1E293B"/>
+            <path d="M54 63 Q60 67 66 63" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 102 C36 84 84 84 84 102" fill="#38BDF8" stroke="#1E3A8A" stroke-width="2.5"/>
+          </svg>`,
+        house: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FFEDD5"/>
+            <polygon points="24,58 60,26 96,58" fill="#EF4444" stroke="#991B1B" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="34" y="58" width="52" height="36" rx="4" fill="#FFFBEB" stroke="#9A3412" stroke-width="3"/>
+            <rect x="52" y="68" width="16" height="26" rx="2" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+            <rect x="39" y="64" width="9" height="9" rx="2" fill="#7DD3FC" stroke="#0369A1" stroke-width="2"/>
+            <rect x="72" y="64" width="9" height="9" rx="2" fill="#7DD3FC" stroke="#0369A1" stroke-width="2"/>
+          </svg>`,
+        door: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEF3C7"/>
+            <rect x="36" y="24" width="48" height="72" rx="6" fill="#D97706" stroke="#78350F" stroke-width="3.5"/>
+            <rect x="43" y="32" width="34" height="22" rx="3" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+            <rect x="43" y="60" width="34" height="26" rx="3" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+            <circle cx="74" cy="62" r="4" fill="#FEF08A" stroke="#78350F" stroke-width="2"/>
+          </svg>`,
+        cat: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FFEDD5"/>
+            <polygon points="34,52 30,26 52,40" fill="#FB923C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="86,52 90,26 68,40" fill="#FB923C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="64" rx="30" ry="25" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+            <circle cx="49" cy="60" r="4" fill="#1E293B"/>
+            <circle cx="71" cy="60" r="4" fill="#1E293B"/>
+            <polygon points="56,67 64,67 60,72" fill="#F43F5E"/>
+            <path d="M52 75 Q60 80 68 75" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="24" y1="64" x2="38" y2="66" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+            <line x1="96" y1="64" x2="82" y2="66" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+        bird: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#E0F2FE"/>
+            <circle cx="58" cy="62" r="24" fill="#38BDF8" stroke="#0369A1" stroke-width="3"/>
+            <polygon points="80,58 96,63 80,69" fill="#FBBF24" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="67" cy="56" r="3.5" fill="#1E293B"/>
+            <path d="M44 62 Q54 52 62 66 Q52 74 44 62 Z" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+          </svg>`,
+        tree: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#DCFCE7"/>
+            <rect x="53" y="68" width="14" height="28" rx="4" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+            <circle cx="60" cy="48" r="24" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+            <circle cx="43" cy="58" r="17" fill="#16A34A" stroke="#15803D" stroke-width="2.5"/>
+            <circle cx="77" cy="58" r="17" fill="#16A34A" stroke="#15803D" stroke-width="2.5"/>
+          </svg>`,
+        sun: `
+          <svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-xs" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#FEF9C3"/>
+            <circle cx="60" cy="60" r="23" fill="#FACC15" stroke="#CA8A04" stroke-width="3.5"/>
+            <g stroke="#F59E0B" stroke-width="4" stroke-linecap="round">
+              <line x1="60" y1="18" x2="60" y2="28"/><line x1="60" y1="92" x2="60" y2="102"/>
+              <line x1="18" y1="60" x2="28" y2="60"/><line x1="92" y1="60" x2="102" y2="60"/>
+              <line x1="30" y1="30" x2="37" y2="37"/><line x1="83" y1="83" x2="90" y2="90"/>
+              <line x1="90" y1="30" x2="83" y2="37"/><line x1="37" y1="83" x2="30" y2="90"/>
+            </g>
+            <circle cx="53" cy="57" r="2.5" fill="#78350F"/>
+            <circle cx="67" cy="57" r="2.5" fill="#78350F"/>
+            <path d="M53 65 Q60 71 67 65" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`
+      };
+      return svgs[artType] || svgs.star;
+    }
+
+    function renderNumberBadgeSVG(num, color, bg, emoji) {
+      return `
+        <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto drop-shadow-xs" fill="none">
+          <circle cx="60" cy="60" r="50" fill="${bg}"/>
+          <rect x="28" y="24" width="64" height="72" rx="20" fill="#FFFFFF" stroke="${color}" stroke-width="4"/>
+          <text x="60" y="64" text-anchor="middle" fill="${color}" font-size="36" font-weight="900">${num}</text>
+          <text x="60" y="86" text-anchor="middle" font-size="16">${emoji}</text>
+        </svg>`;
+    }
+
+    /**
+     * ============================================================================
+     * 3. حالة التطبيق وحفظ التقدم في localStorage
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'grade2_english_sem1_progress_v1';
+
+    const DEFAULT_STATE = {
+      stars: 0,
+      streak: 0,
+      bestStreak: 0,
+      masteredIds: [],
+      activeMode: 'flashcards', // 'flashcards' | 'match' | 'builder' | 'counting'
+      activeUnit: 'all',
+      exportedAt: null
+    };
+
+    let state = loadState();
+
+    // حالة داخلية مؤقتة للألعاب الثلاث
+    let matchGameState = null;
+    let builderGameState = null;
+    let countingGameState = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          stars: Number.isFinite(Number(parsed.stars)) ? Math.max(0, Number(parsed.stars)) : 0,
+          streak: Number.isFinite(Number(parsed.streak)) ? Math.max(0, Number(parsed.streak)) : 0,
+          bestStreak: Number.isFinite(Number(parsed.bestStreak)) ? Math.max(0, Number(parsed.bestStreak)) : 0,
+          masteredIds: Array.isArray(parsed.masteredIds)
+            ? parsed.masteredIds.filter(id => VOCABULARY.some(v => v.id === id))
+            : []
+        };
+      } catch (err) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('تعذّر حفظ التقدم تلقائياً في المتصفح', '⚠️');
+      }
+      updateHeaderStats();
+    }
+
+    function markWordMastered(wordId) {
+      if (!state.masteredIds.includes(wordId)) {
+        state.masteredIds.push(wordId);
+        saveState();
+      }
+    }
+
+    function awardSuccess(wordId, bonusStars = 1) {
+      state.stars += bonusStars;
+      state.streak += 1;
+      if (state.streak > state.bestStreak) {
+        state.bestStreak = state.streak;
+      }
+      if (wordId) markWordMastered(wordId);
+      saveState();
+      playCheerfulChime();
+
+      // احتفال بالنجوم والقصاصات عند تحقيق سلسلة مميزة أو إتقان كلمة
+      if (state.streak % 3 === 0 || state.masteredIds.length === VOCABULARY.length) {
+        launchCelebration();
+      } else {
+        launchMiniStars();
+      }
+    }
+
+    function penalizeMistake() {
+      state.streak = 0;
+      saveState();
+      playBoingSound();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('starsCount').textContent = state.stars;
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('masteredCount').textContent = `${state.masteredIds.length}/${VOCABULARY.length}`;
+
+      const pct = Math.round((state.masteredIds.length / VOCABULARY.length) * 100);
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('overallProgressText').textContent = `${pct}% متقن`;
+
+      let rank = '🌱 بطل مبتدئ في الإنجليزية';
+      if (pct >= 85) rank = '👑 ملك أبطال الإنجليزية!';
+      else if (pct >= 55) rank = '🚀 مستكشف متقدم ومبدع';
+      else if (pct >= 25) rank = '⭐ نجم نشيط في الصف الثاني';
+      document.getElementById('rankBadge').textContent = rank;
+    }
+
+    /**
+     * ============================================================================
+     * 4. النطق الصوتي (Web Speech API) والمؤثرات الصوتية (Web Audio API)
+     * ============================================================================
+     */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // نغمة فرح مبهجة عند الإجابة الصحيحة (بدون ملفات صوتية خارجية)
+    function playCheerfulChime() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.24);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    // صوت (Boing) لطيف عند المحاولة الخاطئة
+    function playBoingSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(135, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.28);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      } catch (e) {}
+    }
+
+    // صوت نقر خفيف للبطاقات والحروف
+    function playPopSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (e) {}
+    }
+
+    // نطق الكلمة الإنجليزية بوضوح مع تغذية بصرية بديلة إذا لم يتوفر صوت
+    function speakEnglish(text, buttonEl = null, feedbackEl = null) {
+      playPopSound();
+      if (buttonEl) buttonEl.classList.add('speaking-pulse');
+      if (feedbackEl) {
+        feedbackEl.textContent = `🔊 جاري نطق: "${text}"`;
+        feedbackEl.classList.remove('hidden');
+      }
+
+      const cleanup = () => {
+        if (buttonEl) buttonEl.classList.remove('speaking-pulse');
+        if (feedbackEl) {
+          setTimeout(() => feedbackEl.classList.add('hidden'), 1300);
+        }
+      };
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.88; // سرعة واضحة ومناسبة للأطفال
+          utterance.pitch = 1.08;
+
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+          if (enVoice) utterance.voice = enVoice;
+
+          utterance.onend = cleanup;
+          utterance.onerror = () => {
+            cleanup();
+            showToast(`النطق الصوتي غير متاح حالياً — الكلمة: ${text}`, '🗣️');
+          };
+
+          window.speechSynthesis.speak(utterance);
+          // مؤقت أمان في حال لم يطلق بعض المتصفحات onend
+          setTimeout(cleanup, 2200);
+        } catch (err) {
+          cleanup();
+          showToast(`الكلمة الإنجليزية: ${text}`, '🗣️');
+        }
+      } else {
+        cleanup();
+        showToast(`متصفحك لا يدعم النطق الصوتي — الكلمة: ${text}`, '🗣️');
+      }
+    }
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 5. تأثيرات الاحتفال والنجوم وإشعارات الواجهة
+     * ============================================================================
+     */
+    function launchMiniStars() {
+      const layer = document.getElementById('celebrationLayer');
+      const icons = ['⭐', '🌟', '✨', '🎉'];
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece text-2xl';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${10 + Math.random() * 80}%`;
+        el.style.setProperty('--dur', `${1.2 + Math.random() * 0.8}s`);
+        el.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * 360}deg`);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    function launchCelebration() {
+      const layer = document.getElementById('celebrationLayer');
+      const colors = ['#FF6B6B', '#FFD166', '#06D6A0', '#4EA8DE', '#845EC2', '#EC4899'];
+      const shapes = ['⭐', '🎉', '🎊', '❤️', '🌟'];
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.setProperty('--dur', `${1.7 + Math.random() * 1.2}s`);
+        el.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * 720}deg`);
+
+        if (i % 2 === 0) {
+          el.textContent = shapes[i % shapes.length];
+          el.style.fontSize = `${20 + Math.floor(Math.random() * 12)}px`;
+        } else {
+          el.style.width = '12px';
+          el.style.height = '18px';
+          el.style.borderRadius = '4px';
+          el.style.backgroundColor = colors[i % colors.length];
+        }
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      banner.classList.add('pop-in');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, 3200);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 6. استيراد وتصدير التقدم بصيغة JSON وإعادة الضبط
+     * ============================================================================
+     */
+    function exportProgressJSON() {
+      try {
+        const payload = {
+          app: 'Grade2EnglishSem1',
+          version: '1.0',
+          exportedAt: new Date().toISOString(),
+          progress: {
+            stars: state.stars,
+            streak: state.streak,
+            bestStreak: state.bestStreak,
+            masteredIds: state.masteredIds
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `grade2-english-progress-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        playCheerfulChime();
+        showToast('تم تصدير ملف التقدم بنجاح!', '⬇️');
+      } catch (err) {
+        showToast('حدث خطأ أثناء تصدير الملف', '⚠️');
+      }
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('importJsonInput').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const source = parsed.progress ? parsed.progress : parsed;
+          if (!source || typeof source !== 'object') {
+            throw new Error('Invalid structure');
+          }
+
+          state.stars = Number.isFinite(Number(source.stars)) ? Math.max(0, Math.floor(Number(source.stars))) : 0;
+          state.streak = Number.isFinite(Number(source.streak)) ? Math.max(0, Math.floor(Number(source.streak))) : 0;
+          state.bestStreak = Number.isFinite(Number(source.bestStreak)) ? Math.max(0, Math.floor(Number(source.bestStreak))) : state.streak;
+          state.masteredIds = Array.isArray(source.masteredIds)
+            ? [...new Set(source.masteredIds.filter(id => VOCABULARY.some(v => v.id === id)))]
+            : [];
+
+          saveState();
+          renderActiveView();
+          playCheerfulChime();
+          showToast('تم استيراد التقدم وحفظه بنجاح!', '⬆️');
+        } catch (err) {
+          playBoingSound();
+          showToast('ملف JSON غير صالح أو تالف', '⚠️');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      state = {
+        ...DEFAULT_STATE,
+        activeMode: state.activeMode,
+        activeUnit: state.activeUnit
+      };
+      saveState();
+      closeResetModal();
+      renderActiveView();
+      showToast('تمت إعادة ضبط التقدم بنجاح', '🔄');
+    }
+
+    /**
+     * ============================================================================
+     * 7. إدارة الوحدات والتنقل بين الأقسام والألعاب
+     * ============================================================================
+     */
+    function getFilteredWords() {
+      if (state.activeUnit === 'all') return VOCABULARY;
+      return VOCABULARY.filter(w => w.unit === state.activeUnit);
+    }
+
+    function renderUnitFilters() {
+      const bar = document.getElementById('unitFilterBar');
+      bar.innerHTML = UNITS.map(unit => {
+        const isActive = state.activeUnit === unit.id;
+        const count = unit.id === 'all' ? VOCABULARY.length : VOCABULARY.filter(w => w.unit === unit.id).length;
+        return `
+          <button
+            type="button"
+            onclick="selectUnit('${unit.id}')"
+            class="btn-toy shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-2 ${
+              isActive
+                ? 'bg-coral text-white border-red-600'
+                : 'bg-amber-50/80 text-slate-700 hover:bg-amber-100 border-amber-200'
+            }"
+          >
+            <span>${unit.icon}</span>
+            <span>${unit.label}</span>
+            <span class="${isActive ? 'bg-white/25 text-white' : 'bg-white text-slate-600'} px-2 py-0.5 rounded-full text-[11px]">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeObj = UNITS.find(u => u.id === state.activeUnit) || UNITS[0];
+      document.getElementById('unitWordCountBadge').textContent = `${activeObj.label} (${getFilteredWords().length} كلمات)`;
+    }
+
+    function selectUnit(unitId) {
+      playPopSound();
+      state.activeUnit = unitId;
+      saveState();
+      renderUnitFilters();
+      // إعادة تهيئة الألعاب لتعتمد الوحدة المختارة
+      matchGameState = null;
+      builderGameState = null;
+      countingGameState = null;
+      renderActiveView();
+    }
+
+    function switchMode(mode) {
+      playPopSound();
+      state.activeMode = mode;
+      saveState();
+
+      const tabs = {
+        flashcards: { el: document.getElementById('tab-flashcards'), activeClass: 'bg-sunny text-slate-900 border-amber-400' },
+        match: { el: document.getElementById('tab-match'), activeClass: 'bg-mint text-slate-900 border-emerald-500' },
+        builder: { el: document.getElementById('tab-builder'), activeClass: 'bg-skyplay text-white border-sky-600' },
+        counting: { el: document.getElementById('tab-counting'), activeClass: 'bg-grape text-white border-purple-700' }
+      };
+
+      Object.entries(tabs).forEach(([key, cfg]) => {
+        cfg.el.className = 'nav-tab btn-toy font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 ';
+        if (key === mode) {
+          cfg.el.className += cfg.activeClass;
+        } else {
+          cfg.el.className += 'bg-white text-slate-700 hover:bg-amber-50 border-slate-200';
+        }
+      });
+
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      const container = document.getElementById('appContent');
+      container.innerHTML = '';
+
+      if (state.activeMode === 'flashcards') {
+        renderFlashcardsView(container);
+      } else if (state.activeMode === 'match') {
+        renderMatchGameView(container);
+      } else if (state.activeMode === 'builder') {
+        renderBuilderGameView(container);
+      } else if (state.activeMode === 'counting') {
+        renderCountingGameView(container);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. القسم الأول: البطاقات المصورة ووضع الاستماع والتكرار
+     * ============================================================================
+     */
+    function renderFlashcardsView(container) {
+      const words = getFilteredWords();
+
+      const headerHtml = `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-xs mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+              <span>🃏</span>
+              <span>البطاقات المصورة — استمع وكرّر</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+              اضغط على زر <strong class="text-sky-700">«استمع 🔊»</strong> لسماع النطق الصحيح، أو اضغط على البطاقة لتكرارها!
+            </p>
+          </div>
+          <button type="button" onclick="playAllFilteredWords()" class="btn-toy bg-sunny hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-amber-400 self-start sm:self-auto flex items-center gap-1.5">
+            <span>🎶</span>
+            <span>استمع للكلمة الأولى</span>
+          </button>
+        </div>
+      `;
+
+      const cardsHtml = words.map((word, index) => {
+        const isMastered = state.masteredIds.includes(word.id);
+        const unitInfo = UNITS.find(u => u.id === word.unit);
+
+        return `
+          <article
+            id="card-${word.id}"
+            onclick="onFlashcardClick('${word.id}', this)"
+            style="animation-delay: ${Math.min(index * 35, 350)}ms"
+            class="card-toy pop-in cursor-pointer bg-white rounded-3xl p-4 sm:p-5 border-3 ${
+              isMastered ? 'border-mint' : 'border-amber-200'
+            } flex flex-col justify-between relative overflow-hidden"
+          >
+            <!-- شارة الوحدة وحالة الإتقان -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-extrabold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
+                ${unitInfo ? unitInfo.icon + ' ' + unitInfo.label : ''}
+              </span>
+              ${
+                isMastered
+                  ? '<span class="text-[11px] font-black bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✓ متقَن</span>'
+                  : '<span class="text-[11px] font-bold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full">جديد</span>'
+              }
+            </div>
+
+            <!-- الرسم التوضيحي SVG -->
+            <div class="my-1">
+              ${renderWordSVG(word.artType, 'w-28 h-28 sm:w-32 sm:h-32 mx-auto')}
+            </div>
+
+            <!-- الكلمة الإنجليزية واللفظ بالعربية والمعنى -->
+            <div class="text-center mt-2">
+              <div dir="ltr" class="text-2xl sm:text-3xl font-black tracking-wide text-slate-900">
+                ${word.english}
+              </div>
+              <div class="inline-block mt-1 bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                يُلفظ: ${word.phonetic}
+              </div>
+              <div class="text-base sm:text-lg font-extrabold text-slate-700 mt-1.5">
+                ${word.arabic}
+              </div>
+
+              <!-- عبارة قصيرة من المنهج -->
+              <div class="mt-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-2 text-xs">
+                <div dir="ltr" class="font-bold text-sky-800">"${word.phrase}"</div>
+                <div class="text-slate-600 font-semibold mt-0.5">${word.phraseAr}</div>
+              </div>
+            </div>
+
+            <!-- مؤشر نطق الكلمة -->
+            <div id="speak-hint-${word.id}" class="hidden mt-2 text-center text-xs font-extrabold text-emerald-700 bg-emerald-50 py-1 rounded-xl"></div>
+
+            <!-- زر الاستماع والتكرار -->
+            <button
+              type="button"
+              id="listen-btn-${word.id}"
+              onclick="event.stopPropagation(); listenAndPractice('${word.id}', this)"
+              class="btn-toy mt-3.5 w-full bg-skyplay hover:bg-sky-500 text-white font-black py-2.5 px-4 rounded-2xl text-sm flex items-center justify-center gap-2"
+            >
+              <span>🔊</span>
+              <span>استمع وكرّر</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${headerHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function onFlashcardClick(wordId, cardEl) {
+      const word = VOCABULARY.find(w => w.id === wordId);
+      if (!word) return;
+      const btn = document.getElementById(`listen-btn-${wordId}`);
+      const hint = document.getElementById(`speak-hint-${wordId}`);
+      speakEnglish(word.english, btn, hint);
+      cardEl.classList.add('ring-4', 'ring-sunny');
+      setTimeout(() => cardEl.classList.remove('ring-4', 'ring-sunny'), 600);
+    }
+
+    function listenAndPractice(wordId, btnEl) {
+      const word = VOCABULARY.find(w => w.id === wordId);
+      if (!word) return;
+      const hint = document.getElementById(`speak-hint-${wordId}`);
+      speakEnglish(word.english, btnEl, hint);
+
+      // منح نجمة تشجيعية أولى عند الاستماع لكلمة جديدة
+      if (!state.masteredIds.includes(wordId)) {
+        markWordMastered(wordId);
+        state.stars += 1;
+        saveState();
+        launchMiniStars();
+        showToast(`أحسنت! أتقنت كلمة "${word.english}" وحصلت على ⭐`, '🌟');
+        // تحديث شارة الإتقان على البطاقة دون إغلاق الصوت
+        const card = document.getElementById(`card-${wordId}`);
+        if (card) {
+          card.classList.remove('border-amber-200');
+          card.classList.add('border-mint');
+        }
+      }
+    }
+
+    function playAllFilteredWords() {
+      const words = getFilteredWords();
+      if (!words.length) return;
+      const first = words[0];
+      const btn = document.getElementById(`listen-btn-${first.id}`);
+      const hint = document.getElementById(`speak-hint-${first.id}`);
+      speakEnglish(first.english, btn, hint);
+    }
+
+    /**
+     * ============================================================================
+     * 9. اللعبة الأولى: اصطد الكلمة الصحيحة (Picture-to-Word Match)
+     * ============================================================================
+     */
+    function initMatchRound() {
+      const pool = getFilteredWords();
+      const safePool = pool.length >= 4 ? pool : VOCABULARY;
+      const target = safePool[Math.floor(Math.random() * safePool.length)];
+
+      const distractors = shuffleArray(safePool.filter(w => w.id !== target.id)).slice(0, 3);
+      const options = shuffleArray([target, ...distractors]);
+
+      matchGameState = {
+        target,
+        options,
+        answered: false,
+        roundNum: (matchGameState ? matchGameState.roundNum : 0) + 1
+      };
+    }
+
+    function renderMatchGameView(container) {
+      if (!matchGameState) initMatchRound();
+      const { target, options, answered, roundNum } = matchGameState;
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-mint shadow-toy pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>🎯</span>
+              <span>لعبة ١: اصطد الكلمة الصحيحة</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-600">
+              <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full">الجولة #${roundNum}</span>
+              <span class="bg-emerald-50 text-emerald-800 border border-mint px-3 py-1 rounded-full">🔥 سلسلة: ${state.streak}</span>
+            </div>
+          </div>
+
+          <p class="text-center text-base sm:text-lg font-extrabold text-slate-700 mb-4">
+            انظر إلى الصورة الجميلة واختر الكلمة الإنجليزية المناسبة لها!
+          </p>
+
+          <!-- بطاقة الصورة المستهدفة -->
+          <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-5 border-2 border-amber-200 text-center mb-6">
+            ${renderWordSVG(target.artType, 'w-32 h-32 sm:w-40 sm:h-40 mx-auto')}
+            <div class="mt-3 flex items-center justify-center gap-2">
+              <button type="button" onclick="speakEnglish('${target.english}', this)" class="btn-toy bg-skyplay hover:bg-sky-500 text-white text-xs sm:text-sm font-black px-4 py-2 rounded-2xl flex items-center gap-1.5">
+                <span>🔊</span>
+                <span>تلميح صوتي</span>
+              </button>
+              <span class="text-xs font-extrabold text-slate-500 bg-white px-3 py-2 rounded-2xl border border-slate-200">
+                المعنى: ${target.arabic}
+              </span>
+            </div>
+          </div>
+
+          <!-- خيارات الكلمات الأربع -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${options.map(opt => `
+              <button
+                type="button"
+                id="match-opt-${opt.id}"
+                ${answered ? 'disabled' : ''}
+                onclick="handleMatchChoice('${opt.id}')"
+                class="btn-toy bg-amber-50 hover:bg-sunny text-slate-900 border-3 border-amber-300 rounded-2xl py-4 px-5 flex items-center justify-between gap-3 transition-all"
+              >
+                <span class="text-xs font-extrabold text-slate-500 bg-white px-2.5 py-1 rounded-xl">${opt.phonetic}</span>
+                <span dir="ltr" class="text-2xl sm:text-3xl font-black tracking-wide">${opt.english}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- صندوق التغذية الراجعة وزر الجولة التالية -->
+          <div id="matchFeedbackBox" class="${answered ? '' : 'hidden'} mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="matchFeedbackText" class="font-black text-emerald-900 text-sm sm:text-base text-center sm:text-right">
+              ${answered ? `ممتاز! الكلمة هي "${target.english}" (${target.arabic})` : ''}
+            </div>
+            <button type="button" onclick="nextMatchRound()" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm shrink-0">
+              الكلمة التالية ←
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleMatchChoice(chosenId) {
+      if (!matchGameState || matchGameState.answered) return;
+      const { target } = matchGameState;
+      const chosenBtn = document.getElementById(`match-opt-${chosenId}`);
+      const correctBtn = document.getElementById(`match-opt-${target.id}`);
+      const feedbackBox = document.getElementById('matchFeedbackBox');
+      const feedbackText = document.getElementById('matchFeedbackText');
+
+      if (chosenId === target.id) {
+        matchGameState.answered = true;
+        document.querySelectorAll('[id^="match-opt-"]').forEach(b => (b.disabled = true));
+        chosenBtn.classList.remove('bg-amber-50', 'border-amber-300');
+        chosenBtn.classList.add('bg-mint', 'text-slate-900', 'border-emerald-600');
+
+        awardSuccess(target.id, 1);
+        speakEnglish(target.english);
+
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3 pop-in';
+        feedbackText.innerHTML = `🎉 رائع جداً! ربحت <strong>+1 ⭐</strong> — <span dir="ltr" class="font-black">${target.english}</span> تعني <strong>${target.arabic}</strong>`;
+        feedbackBox.classList.remove('hidden');
+        updateHeaderStats();
+      } else {
+        penalizeMistake();
+        chosenBtn.classList.add('wobble-wrong', 'bg-rose-100', 'border-coral');
+        setTimeout(() => {
+          chosenBtn.classList.remove('wobble-wrong', 'bg-rose-100', 'border-coral');
+        }, 450);
+
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl bg-rose-50 border-2 border-coral flex flex-col sm:flex-row items-center justify-between gap-3 pop-in';
+        feedbackText.innerHTML = `😅 محاولة جميلة! جرّب كلمة أخرى أو استمع للتلميح الصوتي.`;
+        feedbackBox.classList.remove('hidden');
+        if (correctBtn) {
+          correctBtn.classList.add('ring-2', 'ring-mint');
+        }
+      }
+    }
+
+    function nextMatchRound() {
+      playPopSound();
+      initMatchRound();
+      renderMatchGameView(document.getElementById('appContent'));
+    }
+
+    /**
+     * ============================================================================
+     * 10. اللعبة الثانية: بنّاء الكلمات (Letter / Word Builder)
+     * يرتب الطالب حروف الكلمة المبعثرة مع الرسم التوضيحي والصوت
+     * ============================================================================
+     */
+    function initBuilderRound() {
+      const pool = getFilteredWords().filter(w => /^[A-Za-z]{2,8}$/.test(w.english));
+      const safePool = pool.length ? pool : VOCABULARY;
+      const wordObj = safePool[Math.floor(Math.random() * safePool.length)];
+      const letters = wordObj.english.toUpperCase().split('');
+
+      // خلط الحروف وضمان عدم تطابقها مع الكلمة الأصلية مباشرة إن أمكن
+      let scrambled = shuffleArray(letters.map((ch, idx) => ({ id: `${idx}-${ch}`, ch })));
+      if (scrambled.length > 1 && scrambled.map(x => x.ch).join('') === letters.join('')) {
+        scrambled = scrambled.reverse();
+      }
+
+      builderGameState = {
+        wordObj,
+        targetLetters: letters,
+        tiles: scrambled,
+        pickedIds: [],
+        completed: false,
+        mistakes: 0
+      };
+    }
+
+    function renderBuilderGameView(container) {
+      if (!builderGameState) initBuilderRound();
+      const { wordObj, targetLetters, tiles, pickedIds, completed } = builderGameState;
+
+      // بناء خانات الكلمة
+      const slotsHtml = targetLetters.map((expectedCh, idx) => {
+        const pickedId = pickedIds[idx];
+        const pickedTile = pickedId ? tiles.find(t => t.id === pickedId) : null;
+        return `
+          <button
+            type="button"
+            onclick="${pickedTile && !completed ? `removeBuiltLetter('${pickedTile.id}')` : ''}"
+            class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-3 flex items-center justify-center text-2xl sm:text-3xl font-black transition-all ${
+              pickedTile
+                ? completed
+                  ? 'bg-mint text-slate-900 border-emerald-600 shadow-toy'
+                  : 'bg-sunny text-slate-900 border-amber-500 shadow-toy cursor-pointer hover:scale-105'
+                : 'bg-slate-100 text-slate-400 border-dashed border-slate-300'
+            }"
+          >
+            ${pickedTile ? pickedTile.ch : '?'}
+          </button>
+        `;
+      }).join('');
+
+      // بناء أزرار الحروف المتاحة
+      const poolHtml = tiles.map(tile => {
+        const isUsed = pickedIds.includes(tile.id);
+        return `
+          <button
+            type="button"
+            ${isUsed || completed ? 'disabled' : ''}
+            onclick="pickBuiltLetter('${tile.id}')"
+            class="btn-toy w-13 h-14 sm:w-14 sm:h-16 rounded-2xl text-2xl sm:text-3xl font-black border-3 flex items-center justify-center ${
+              isUsed
+                ? 'bg-slate-100 text-slate-300 border-slate-200 opacity-45 cursor-not-allowed'
+                : 'bg-white hover:bg-sky-50 text-sky-900 border-skyplay'
+            }"
+          >
+            ${tile.ch}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-skyplay shadow-toy pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 bg-sky-100 text-sky-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>🧩</span>
+              <span>لعبة ٢: بنّاء الكلمات الإنجليزية</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakEnglish('${wordObj.english}', this)" class="btn-toy bg-sunny hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-2xl flex items-center gap-1">
+                <span>🔊</span>
+                <span>استمع للكلمة</span>
+              </button>
+              <button type="button" onclick="clearBuiltLetters()" ${completed ? 'disabled' : ''} class="btn-toy bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-2xl">
+                مسح
+              </button>
+            </div>
+          </div>
+
+          <!-- الصورة والمعنى المساعد -->
+          <div class="bg-sky-50/70 rounded-3xl p-4 sm:p-5 border-2 border-sky-200 text-center mb-6">
+            ${renderWordSVG(wordObj.artType, 'w-28 h-28 sm:w-36 sm:h-36 mx-auto')}
+            <div class="mt-2.5 text-lg sm:text-xl font-black text-slate-800">
+              المعنى: <span class="text-sky-700">${wordObj.arabic}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-500 mt-0.5">
+              اللفظ: ${wordObj.phonetic} • عدد الحروف: ${targetLetters.length}
+            </div>
+          </div>
+
+          <!-- خانات تكوين الكلمة -->
+          <div id="builderSlotsRow" dir="ltr" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6">
+            ${slotsHtml}
+          </div>
+
+          <!-- لوحة الحروف المبعثرة -->
+          <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-4">
+            ${poolHtml}
+          </div>
+
+          <div id="builderStatusMsg" class="text-center text-sm font-extrabold text-slate-600 min-h-[24px]">
+            ${completed ? `🌟 أحسنت! كوّنت كلمة "${wordObj.english}" بنجاح!` : 'اضغط على الحروف بالترتيب الصحيح لبناء الكلمة.'}
+          </div>
+
+          ${
+            completed
+              ? `
+                <div class="mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3 pop-in">
+                  <div class="font-black text-emerald-900 text-sm sm:text-base">
+                    🎉 عمل رائع! ربحت <span dir="ltr">${wordObj.english}</span> (+2 ⭐)
+                  </div>
+                  <button type="button" onclick="nextBuilderRound()" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm">
+                    كلمة جديدة ←
+                  </button>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function pickBuiltLetter(tileId) {
+      if (!builderGameState || builderGameState.completed) return;
+      if (builderGameState.pickedIds.includes(tileId)) return;
+
+      const tile = builderGameState.tiles.find(t => t.id === tileId);
+      if (!tile) return;
+
+      const nextIndex = builderGameState.pickedIds.length;
+      const expectedLetter = builderGameState.targetLetters[nextIndex];
+
+      if (tile.ch === expectedLetter) {
+        playPopSound();
+        builderGameState.pickedIds.push(tileId);
+
+        if (builderGameState.pickedIds.length === builderGameState.targetLetters.length) {
+          builderGameState.completed = true;
+          awardSuccess(builderGameState.wordObj.id, 2);
+          speakEnglish(builderGameState.wordObj.english);
+          showToast(`رائع! بنيت كلمة "${builderGameState.wordObj.english}" وحصلت على ⭐⭐`, '🧩');
+        }
+        renderBuilderGameView(document.getElementById('appContent'));
+      } else {
+        builderGameState.mistakes += 1;
+        penalizeMistake();
+        const slotsRow = document.getElementById('builderSlotsRow');
+        if (slotsRow) {
+          slotsRow.classList.add('wobble-wrong');
+          setTimeout(() => slotsRow.classList.remove('wobble-wrong'), 420);
+        }
+        const statusMsg = document.getElementById('builderStatusMsg');
+        if (statusMsg) {
+          statusMsg.innerHTML = `<span class="text-rose-600">حرف (${tile.ch}) ليس في هذا المكان — جرّب حرفاً آخر!</span>`;
+        }
+      }
+    }
+
+    function removeBuiltLetter(tileId) {
+      if (!builderGameState || builderGameState.completed) return;
+      playPopSound();
+      builderGameState.pickedIds = builderGameState.pickedIds.filter(id => id !== tileId);
+      renderBuilderGameView(document.getElementById('appContent'));
+    }
+
+    function clearBuiltLetters() {
+      if (!builderGameState || builderGameState.completed) return;
+      playPopSound();
+      builderGameState.pickedIds = [];
+      renderBuilderGameView(document.getElementById('appContent'));
+    }
+
+    function nextBuilderRound() {
+      playPopSound();
+      initBuilderRound();
+      renderBuilderGameView(document.getElementById('appContent'));
+    }
+
+    /**
+     * ============================================================================
+     * 11. اللعبة الثالثة: كم العدد واللون؟ (How Many? Counting & Color/Shape Spotter)
+     * تحدٍّ مصور يجمع بين العدّ (Numbers 1-10) والتعرف على الألوان والأشكال
+     * ============================================================================
+     */
+    const NUMBER_WORDS = [
+      { num: 1, en: 'One', ar: 'واحد' },
+      { num: 2, en: 'Two', ar: 'اثنان' },
+      { num: 3, en: 'Three', ar: 'ثلاثة' },
+      { num: 4, en: 'Four', ar: 'أربعة' },
+      { num: 5, en: 'Five', ar: 'خمسة' },
+      { num: 6, en: 'Six', ar: 'ستة' },
+      { num: 7, en: 'Seven', ar: 'سبعة' },
+      { num: 8, en: 'Eight', ar: 'ثمانية' },
+      { num: 9, en: 'Nine', ar: 'تسعة' },
+      { num: 10, en: 'Ten', ar: 'عشرة' }
+    ];
+
+    const SPOTTER_ITEMS = [
+      { labelEn: 'Red', labelAr: 'أحمر', emoji: '🍎', bg: '#FEE2E2', border: '#EF4444' },
+      { labelEn: 'Blue', labelAr: 'أزرق', emoji: '🦋', bg: '#DBEAFE', border: '#3B82F6' },
+      { labelEn: 'Yellow', labelAr: 'أصفر', emoji: '⭐', bg: '#FEF9C3', border: '#EAB308' },
+      { labelEn: 'Green', labelAr: 'أخضر', emoji: '🐸', bg: '#DCFCE7', border: '#16A34A' },
+      { labelEn: 'Circle', labelAr: 'دائرة', emoji: '🟠', bg: '#FCE7F3', border: '#EC4899' }
+    ];
+
+    function initCountingRound() {
+      const modeType = Math.random() < 0.65 ? 'count' : 'color_spot';
+
+      if (modeType === 'count') {
+        const count = 1 + Math.floor(Math.random() * 8); // من 1 إلى 8 لوضوح العرض على الهواتف
+        const item = SPOTTER_ITEMS[Math.floor(Math.random() * SPOTTER_ITEMS.length)];
+        const correctEntry = NUMBER_WORDS.find(n => n.num === count);
+
+        const otherNums = shuffleArray(NUMBER_WORDS.filter(n => n.num !== count)).slice(0, 3);
+        const options = shuffleArray([correctEntry, ...otherNums]).map(n => ({
+          id: String(n.num),
+          mainText: `${n.en} (${n.num})`,
+          subText: n.ar,
+          speakText: n.en,
+          isCorrect: n.num === count
+        }));
+
+        countingGameState = {
+          type: 'count',
+          count,
+          item,
+          questionEn: `How many ${item.emoji}?`,
+          questionAr: `كم عدد العناصر (${item.labelAr}) أمامك؟`,
+          options,
+          answered: false
+        };
+      } else {
+        const targetColor = SPOTTER_ITEMS[Math.floor(Math.random() * SPOTTER_ITEMS.length)];
+        const distractors = shuffleArray(SPOTTER_ITEMS.filter(c => c.labelEn !== targetColor.labelEn)).slice(0, 3);
+        const options = shuffleArray([targetColor, ...distractors]).map(c => ({
+          id: c.labelEn,
+          mainText: c.labelEn,
+          subText: c.labelAr,
+          speakText: c.labelEn,
+          isCorrect: c.labelEn === targetColor.labelEn
+        }));
+
+        countingGameState = {
+          type: 'color_spot',
+          targetColor,
+          questionEn: `Spot the ${targetColor.labelEn}!`,
+          questionAr: `أي بطاقة تمثّل اللون / الشكل: ${targetColor.labelAr}؟`,
+          options,
+          answered: false
+        };
+      }
+    }
+
+    function renderCountingGameView(container) {
+      if (!countingGameState) initCountingRound();
+      const g = countingGameState;
+
+      let visualBoardHtml = '';
+      if (g.type === 'count') {
+        const itemsGrid = Array.from({ length: g.count }, (_, i) => `
+          <div style="background:${g.item.bg}; border-color:${g.item.border}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 flex items-center justify-center text-3xl sm:text-4xl shadow-xs pop-in">
+            ${g.item.emoji}
+          </div>
+        `).join('');
+
+        visualBoardHtml = `
+          <div class="bg-purple-50/70 rounded-3xl p-5 border-2 border-purple-200 mb-6 text-center">
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-purple-900 mb-1">${g.questionEn}</div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-700 mb-4">${g.questionAr}</div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-md mx-auto">
+              ${itemsGrid}
+            </div>
+          </div>
+        `;
+      } else {
+        visualBoardHtml = `
+          <div class="bg-purple-50/70 rounded-3xl p-5 border-2 border-purple-200 mb-6 text-center">
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-purple-900 mb-1">${g.questionEn}</div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-700 mb-3">${g.questionAr}</div>
+            <button type="button" onclick="speakEnglish('${g.targetColor.labelEn}', this)" class="btn-toy bg-grape hover:bg-purple-600 text-white text-xs sm:text-sm font-black px-4 py-2 rounded-2xl inline-flex items-center gap-1.5">
+              <span>🔊</span>
+              <span>اسمع الكلمة</span>
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-grape shadow-toy pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>🔢</span>
+              <span>لعبة ٣: كم العدد واللون؟</span>
+            </div>
+            <button type="button" onclick="nextCountingRound()" class="btn-toy bg-amber-100 hover:bg-sunny text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-2xl">
+              تغيير السؤال 🔀
+            </button>
+          </div>
+
+          ${visualBoardHtml}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${g.options.map(opt => `
+              <button
+                type="button"
+                id="count-opt-${opt.id}"
+                ${g.answered ? 'disabled' : ''}
+                onclick="handleCountingChoice('${opt.id}')"
+                class="btn-toy bg-purple-50 hover:bg-purple-100 text-slate-900 border-3 border-purple-300 rounded-2xl py-4 px-5 flex items-center justify-between gap-3"
+              >
+                <span class="text-sm font-extrabold text-purple-800 bg-white px-3 py-1 rounded-xl">${opt.subText}</span>
+                <span dir="ltr" class="text-xl sm:text-2xl font-black">${opt.mainText}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="countFeedbackBox" class="${g.answered ? '' : 'hidden'} mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="countFeedbackText" class="font-black text-emerald-900 text-sm sm:text-base text-center sm:text-right"></div>
+            <button type="button" onclick="nextCountingRound()" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm shrink-0">
+              السؤال التالي ←
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCountingChoice(optId) {
+      if (!countingGameState || countingGameState.answered) return;
+      const chosen = countingGameState.options.find(o => o.id === optId);
+      const btn = document.getElementById(`count-opt-${optId}`);
+      const feedbackBox = document.getElementById('countFeedbackBox');
+      const feedbackText = document.getElementById('countFeedbackText');
+
+      if (!chosen) return;
+
+      if (chosen.isCorrect) {
+        countingGameState.answered = true;
+        document.querySelectorAll('[id^="count-opt-"]').forEach(b => (b.disabled = true));
+        btn.classList.remove('bg-purple-50', 'border-purple-300');
+        btn.classList.add('bg-mint', 'border-emerald-600');
+
+        awardSuccess(null, 1);
+        speakEnglish(chosen.speakText);
+
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3 pop-in';
+        feedbackText.innerHTML = `🌟 أحسنت يا بطل! الإجابة الصحيحة هي <strong dir="ltr">${chosen.mainText}</strong> (+1 ⭐)`;
+        feedbackBox.classList.remove('hidden');
+        updateHeaderStats();
+      } else {
+        penalizeMistake();
+        btn.classList.add('wobble-wrong', 'bg-rose-100', 'border-coral');
+        setTimeout(() => {
+          btn.classList.remove('wobble-wrong', 'bg-rose-100', 'border-coral');
+        }, 420);
+
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl bg-rose-50 border-2 border-coral flex flex-col sm:flex-row items-center justify-between gap-3 pop-in';
+        feedbackText.innerHTML = `😊 ليس تماماً! أعد العدّ أو انظر إلى اللون مرة أخرى.`;
+        feedbackBox.classList.remove('hidden');
+      }
+    }
+
+    function nextCountingRound() {
+      playPopSound();
+      initCountingRound();
+      renderCountingGameView(document.getElementById('appContent'));
+    }
+
+    /**
+     * ============================================================================
+     * 12. دوال مساعدة وتشغيل التطبيق عند التحميل
+     * ============================================================================
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHeaderStats();
+      renderUnitFilters();
+      switchMode(state.activeMode || 'flashcards');
+    });
+  </script>
+</body>
+</html>
