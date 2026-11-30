@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الجمع مع الحمل - الصف الثاني الابتدائي</title>
+  <!-- خط تجوال لدعم النصوص العربية بوضوح وأناقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            sunny: '#FFD166',
+            coral: '#FF6B6B',
+            mint: '#06D6A0',
+            skyplay: '#4EA8DE',
+            grape: '#845EC2',
+            tangerine: '#FF9F1C',
+            cream: '#FFFDF7',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 209, 102, 0.34) 0%, transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(78, 168, 222, 0.25) 0%, transparent 34%),
+        radial-gradient(circle at 86% 88%, rgba(6, 214, 160, 0.24) 0%, transparent 36%),
+        radial-gradient(circle at 14% 86%, rgba(132, 94, 194, 0.20) 0%, transparent 35%),
+        #FFFDF7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .btn-toy {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 1, 1), box-shadow 0.14s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-toy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-toy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-toy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .card-toy {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 1, 1), box-shadow 0.2s ease;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.11);
+    }
+    .card-toy:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 11px 0 rgba(15, 23, 42, 0.13);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86); }
+      70% { transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 1, 1) forwards;
+    }
+
+    @keyframes shakeBuzz {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1.5deg); }
+      40% { transform: translateX(8px) rotate(1.5deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake-buzz {
+      animation: shakeBuzz 0.42s ease-in-out;
+    }
+
+    @keyframes carryBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    .carry-bounce {
+      animation: carryBounce 1.1s ease-in-out infinite;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -24px;
+      z-index: 90;
+      pointer-events: none;
+      animation: confettiFall var(--dur, 2.2s) linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(var(--rot, 540deg)) scale(0.85); opacity: 0; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-sunny selection:text-slate-900">
+  <!-- طبقة الاحتفال والنجوم -->
+  <div id="celebrationLayer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- شريط الإشعارات البديل عن alert -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden max-w-md w-[92%]">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border-2 border-sunny">
+      <div class="flex items-center gap-2.5">
+        <span id="toastIcon" class="text-2xl">✨</span>
+        <p id="toastMessage" class="font-bold text-sm sm:text-base leading-snug"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-extrabold px-2 py-1 rounded-lg">✕</button>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد إعادة ضبط التقدم -->
+  <div id="resetModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-4 border-sunny shadow-2xl pop-in text-center">
+      <div class="text-5xl mb-3">🔄</div>
+      <h3 class="text-xl font-black text-slate-900 mb-2">إعادة ضبط التقدم؟</h3>
+      <p class="text-slate-600 font-medium text-sm mb-6">سيتم تصفير النجوم وسلسلة الإجابات الصحيحة والمسائل المحلولة (مع إمكانية الاحتفاظ بالمسائل الإضافية أو تصديرها أولاً).</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeResetModal()" class="btn-toy flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 px-4 rounded-2xl">
+          تراجع
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="btn-toy flex-1 bg-coral hover:bg-red-500 text-white font-extrabold py-3 px-4 rounded-2xl">
+          تأكيد التصفير
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الحاوية الرئيسية -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- الترويسة العلوية -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-6 border-4 border-sunny shadow-md mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sunny via-tangerine to-coral flex items-center justify-center text-3xl sm:text-4xl shadow-md shrink-0 border-2 border-white">
+            🧮
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-mint/20 text-emerald-900 px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold mb-1">
+              <span>📐</span>
+              <span>الصف الثاني الابتدائي • الجمع مع الحمل (باليد)</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              مختبر الجمع مع الحمل الممتع
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+              اجمع الآحاد، كوّن حزمة العشرة، واحملها إلى خانة العشرات خطوة بخطوة!
+            </p>
+          </div>
+        </div>
+
+        <!-- عدادات النجوم والسلسلة والحلول وأزرار JSON -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 bg-amber-50 border-2 border-sunny px-3.5 py-2 rounded-2xl">
+            <span class="text-2xl">⭐</span>
+            <div>
+              <div class="text-[11px] font-bold text-amber-800 leading-none">نجومي</div>
+              <div id="starsCount" class="text-lg sm:text-xl font-black text-amber-600 leading-tight">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-emerald-50 border-2 border-mint px-3.5 py-2 rounded-2xl">
+            <span class="text-2xl">🔥</span>
+            <div>
+              <div class="text-[11px] font-bold text-emerald-800 leading-none">سلسلة الفوز</div>
+              <div id="streakCount" class="text-lg sm:text-xl font-black text-emerald-600 leading-tight">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-sky-50 border-2 border-skyplay px-3.5 py-2 rounded-2xl">
+            <span class="text-2xl">✅</span>
+            <div>
+              <div class="text-[11px] font-bold text-sky-800 leading-none">مسائل محلولة</div>
+              <div id="solvedCount" class="text-lg sm:text-xl font-black text-sky-700 leading-tight">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="exportProgressJSON()" title="تصدير التقدم والمسائل كملف JSON" class="btn-toy bg-skyplay hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl flex items-center gap-1">
+              <span>⬇️</span>
+              <span class="hidden sm:inline">تصدير JSON</span>
+            </button>
+            <button type="button" onclick="triggerImportJSON()" title="استيراد تقدم ومسائل من ملف JSON" class="btn-toy bg-grape hover:bg-purple-600 text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl flex items-center gap-1">
+              <span>⬆️</span>
+              <span class="hidden sm:inline">استيراد JSON</span>
+            </button>
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" onchange="handleImportJSON(event)" />
+            <button type="button" onclick="openResetModal()" title="إعادة ضبط التقدم" class="btn-toy bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-2xl">
+              🔄
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم والشارة -->
+      <div class="mt-4 pt-3.5 border-t-2 border-dashed border-amber-200">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+          <span id="rankBadge">🌱 مبتدئ في تكوين العشرات</span>
+          <span id="masteryPctText">0% إتقان</span>
+        </div>
+        <div class="w-full h-4 bg-amber-100 rounded-full overflow-hidden p-0.5 border border-amber-300">
+          <div id="masteryProgressBar" class="h-full bg-gradient-to-l from-mint via-skyplay to-grape rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- التنقل بين الأقسام والألعاب الخمسة -->
+    <nav aria-label="أقسام المختبر والألعاب" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6">
+      <button type="button" id="tab-lab" onclick="switchSection('lab')" class="nav-btn btn-toy bg-sunny text-slate-900 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-amber-400">
+        <span class="text-lg">🔬</span>
+        <span>مختبر القيمة والحمل</span>
+      </button>
+      <button type="button" id="tab-examples" onclick="switchSection('examples')" class="nav-btn btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-slate-200">
+        <span class="text-lg">📖</span>
+        <span>بنك الأمثلة والخطوات</span>
+      </button>
+      <button type="button" id="tab-game1" onclick="switchSection('game1')" class="nav-btn btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-slate-200">
+        <span class="text-lg">🧩</span>
+        <span>لعبة ١: تحدي الحمل</span>
+      </button>
+      <button type="button" id="tab-game2" onclick="switchSection('game2')" class="nav-btn btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-slate-200">
+        <span class="text-lg">🍎</span>
+        <span>لعبة ٢: المسائل المصورة</span>
+      </button>
+      <button type="button" id="tab-game3" onclick="switchSection('game3')" class="nav-btn btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-slate-200 col-span-2 sm:col-span-1">
+        <span class="text-lg">⚡</span>
+        <span>لعبة ٣: سباق الجمع</span>
+      </button>
+    </nav>
+
+    <!-- المحتوى الرئيسي الديناميكي -->
+    <main id="mainStage" class="min-h-[440px]"></main>
+
+    <footer class="mt-8 text-center text-xs sm:text-sm text-slate-500 font-bold pb-4">
+      <p>💡 تذكّر: عندما يبلغ مجموع الآحاد ١٠ أو أكثر، نحزم ١٠ آحاد في عشرة واحدة ونحملها إلى منزلة العشرات!</p>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. بنك الأمثلة المتنوعة والمصورة للجمع مع الحمل (الصف الثاني الابتدائي)
+     * يغطي: حمل بسيط من الآحاد إلى العشرات، الوصول إلى المئات، ومسائل لفظية مصورة
+     * ============================================================================
+     */
+    const CURATED_PROBLEMS = [
+      // --- نمط 1: حمل بسيط من الآحاد إلى العشرات ---
+      { id: 'p01', a: 28, b: 15, pattern: 'simple_carry', theme: 'apples', story: 'قطفت ريم ٢٨ تفاحة حمراء، ثم قطفت ١٥ تفاحة أخرى. كم تفاحة أصبح معها؟' },
+      { id: 'p02', a: 37, b: 26, pattern: 'simple_carry', theme: 'stars', story: 'رسم سامي ٣٧ نجمة صباحاً، ورسم ٢٦ نجمة مساءً. ما مجموع النجوم؟' },
+      { id: 'p03', a: 49, b: 34, pattern: 'simple_carry', theme: 'balloons', story: 'في الحفل ٤٩ بالونة زرقاء و٣٤ بالونة صفراء. كم بالونة في المجموع؟' },
+      { id: 'p04', a: 18, b: 29, pattern: 'simple_carry', theme: 'pencils', story: 'مع لينا ١٨ قلم تلوين وأعطتها أختها ٢٩ قلماً. كم قلماً أصبحت تملك؟' },
+      { id: 'p05', a: 56, b: 17, pattern: 'simple_carry', theme: 'candies', story: 'في العلبة الأولى ٥٦ قطعة حلوى وفي الثانية ١٧ قطعة. كم قطعة حلوى معاً؟' },
+      { id: 'p06', a: 64, b: 28, pattern: 'simple_carry', theme: 'apples', story: 'جمع المزارع ٦٤ صندوقاً صغيراً ثم أضاف ٢٨ صندوقاً. ما العدد الكلي؟' },
+      { id: 'p07', a: 35, b: 48, pattern: 'simple_carry', theme: 'stars', story: 'حصل فريق الصف على ٣٥ نقطة في الجولة الأولى و٤٨ نقطة في الثانية. كم نقطة؟' },
+      { id: 'p08', a: 24, b: 38, pattern: 'simple_carry', theme: 'balloons', story: 'نفخ طارق ٢٤ بالونة ثم نفخ ٣٨ بالونة أخرى. كم بالونة نفخ؟' },
+      { id: 'p09', a: 45, b: 27, pattern: 'simple_carry', theme: 'pencils', story: 'في المكتبة ٤٥ قلماً أزرق و٢٧ قلماً أحمر. ما مجموع الأقلام؟' },
+      { id: 'p10', a: 58, b: 35, pattern: 'simple_carry', theme: 'candies', story: 'اشترت سارة ٥٨ حبة حلوى ثم أخذت ٣٥ حبة إضافية. كم حبة معها؟' },
+      { id: 'p11', a: 29, b: 46, pattern: 'simple_carry', theme: 'apples', story: 'في السلة ٢٩ تفاحة خضراء و٤٦ تفاحة حمراء. كم تفاحة في السلة؟' },
+      { id: 'p12', a: 67, b: 25, pattern: 'simple_carry', theme: 'stars', story: 'لصق عمر ٦٧ ملصق نجمة ثم أضاف ٢٥ ملصقاً. كم ملصقاً أصبح لديه؟' },
+      { id: 'p13', a: 38, b: 44, pattern: 'simple_carry', theme: 'balloons', story: 'تطايرت ٣٨ بالونة وردية و٤٤ بالونة بنفسجية في السماء. كم بالونة؟' },
+
+      // --- نمط 2: الوصول إلى منزلة المئات (مجموع العشرات مع الحمل >= 10) ---
+      { id: 'p14', a: 76, b: 28, pattern: 'hundreds_carry', theme: 'stars', story: 'في لوحة الشرف ٧٦ نجمة ذهبية وأضيفت ٢٨ نجمة فضية. كم نجمة في اللوحة؟' },
+      { id: 'p15', a: 85, b: 19, pattern: 'hundreds_carry', theme: 'candies', story: 'مع التاجر ٨٥ قطعة حلوى ووضعت في الكيس ١٩ قطعة أخرى. كم قطعة حلوى؟' },
+      { id: 'p16', a: 83, b: 19, pattern: 'hundreds_carry', theme: 'apples', story: 'في البستان ٨٣ شجرة مثمرة وزرع الفلاح ١٩ شجرة جديدة. كم شجرة أصبح؟' },
+      { id: 'p17', a: 68, b: 37, pattern: 'hundreds_carry', theme: 'pencils', story: 'في الصندوق الكبير ٦٨ قلماً وفي الصندوق الصغير ٣٧ قلماً. ما المجموع؟' },
+      { id: 'p18', a: 79, b: 25, pattern: 'hundreds_carry', theme: 'balloons', story: 'جهّزت المدرسة ٧٩ بالونة للصباح و٢٥ بالونة للمساء. كم بالونة؟' },
+
+      // --- نمط 3: مسائل لفظية مصورة متنوعة ---
+      { id: 'p19', a: 47, b: 36, pattern: 'word_story', theme: 'candies', story: 'مع أحمد ٤٧ قطعة حلوى وأعطاه صديقه ٣٦ قطعة. كم قطعة حلوى معه الآن؟' },
+      { id: 'p20', a: 53, b: 29, pattern: 'word_story', theme: 'pencils', story: 'في المقلمة ٥٣ قلماً رصاصاً و٢٩ قلماً ملوناً. كم قلماً في المقلمة؟' }
+    ];
+
+    const PATTERNS = [
+      { id: 'all', label: 'كل الأمثلة', icon: '🌈' },
+      { id: 'simple_carry', label: 'حمل بسيط (آحاد ← عشرات)', icon: '🔟' },
+      { id: 'hundreds_carry', label: 'الوصول إلى المئات', icon: '💯' },
+      { id: 'word_story', label: 'مسائل لفظية مصورة', icon: '📖' }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. رسومات SVG ملونة للآحاد والعشرات والمئات والعناصر المصورة
+     * ============================================================================
+     */
+    function renderPlaceValueBlocksSVG(onesCount, tensCount, hundredsCount = 0) {
+      // رسم وحدات الآحاد (مربعات صغيرة حمراء/مرجانية)
+      const safeOnes = Math.max(0, Math.min(20, onesCount));
+      const onesSquares = Array.from({ length: safeOnes }, (_, i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const x = 16 + col * 18;
+        const y = 26 + row * 18;
+        return `<rect x="${x}" y="${y}" width="14" height="14" rx="3" fill="#FF6B6B" stroke="#991B1B" stroke-width="1.8"/>`;
+      }).join('');
+
+      // رسم أعمدة العشرات (كل عمود يمثل حزمة من 10 باللون الأزرق السماوي)
+      const safeTens = Math.max(0, Math.min(12, tensCount));
+      const tensBars = Array.from({ length: safeTens }, (_, i) => {
+        const x = 18 + (i % 6) * 20;
+        const y = 24 + Math.floor(i / 6) * 76;
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="14" height="64" rx="4" fill="#4EA8DE" stroke="#1E3A8A" stroke-width="2"/>
+            <line x1="${x}" y1="${y + 16}" x2="${x + 14}" y2="${y + 16}" stroke="#E0F2FE" stroke-width="1.4"/>
+            <line x1="${x}" y1="${y + 32}" x2="${x + 14}" y2="${y + 32}" stroke="#E0F2FE" stroke-width="1.4"/>
+            <line x1="${x}" y1="${y + 48}" x2="${x + 14}" y2="${y + 48}" stroke="#E0F2FE" stroke-width="1.4"/>
+          </g>
+        `;
+      }).join('');
+
+      // رسم لوحات المئات (كل لوحة 10x10 باللون الأخضر النعناعي)
+      const safeHundreds = Math.max(0, Math.min(4, hundredsCount));
+      const hundredsBoards = Array.from({ length: safeHundreds }, (_, i) => {
+        const x = 18 + (i % 2) * 68;
+        const y = 26 + Math.floor(i / 2) * 68;
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="56" height="56" rx="7" fill="#06D6A0" stroke="#065F46" stroke-width="2.2"/>
+            <line x1="${x + 18}" y1="${y}" x2="${x + 18}" y2="${y + 56}" stroke="#ECFDF5" stroke-width="1.2"/>
+            <line x1="${x + 37}" y1="${y}" x2="${x + 37}" y2="${y + 56}" stroke="#ECFDF5" stroke-width="1.2"/>
+            <line x1="${x}" y1="${y + 18}" x2="${x + 56}" y2="${y + 18}" stroke="#ECFDF5" stroke-width="1.2"/>
+            <line x1="${x}" y1="${y + 37}" x2="${x + 56}" y2="${y + 37}" stroke="#ECFDF5" stroke-width="1.2"/>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <div class="grid grid-cols-1 ${hundredsCount > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3">
+          ${
+            hundredsCount > 0
+              ? `
+            <div class="bg-emerald-50 border-2 border-mint rounded-2xl p-2.5 text-center">
+              <div class="text-xs font-black text-emerald-900 mb-1">مئات (${hundredsCount})</div>
+              <svg viewBox="0 0 156 168" class="w-full max-w-[165px] h-32 mx-auto">${hundredsBoards}</svg>
+            </div>
+          `
+              : ''
+          }
+          <div class="bg-sky-50 border-2 border-skyplay rounded-2xl p-2.5 text-center">
+            <div class="text-xs font-black text-sky-900 mb-1">عشرات (${tensCount})</div>
+            <svg viewBox="0 0 144 172" class="w-full max-w-[165px] h-32 mx-auto">${tensBars}</svg>
+          </div>
+          <div class="bg-rose-50 border-2 border-coral rounded-2xl p-2.5 text-center">
+            <div class="text-xs font-black text-rose-900 mb-1">آحاد (${onesCount})</div>
+            <svg viewBox="0 0 116 122" class="w-full max-w-[140px] h-32 mx-auto">${onesSquares}</svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderThemeSceneSVG(theme, a, b) {
+      const palette = {
+        apples: { icon: '🍎', bg: '#FEE2E2', border: '#EF4444', title: 'تفاح' },
+        stars: { icon: '⭐', bg: '#FEF9C3', border: '#EAB308', title: 'نجوم' },
+        balloons: { icon: '🎈', bg: '#E0F2FE', border: '#38BDF8', title: 'بالونات' },
+        pencils: { icon: '✏️', bg: '#F3E8FF', border: '#845EC2', title: 'أقلام' },
+        candies: { icon: '🍬', bg: '#FCE7F3', border: '#EC4899', title: 'حلوى' }
+      };
+      const cfg = palette[theme] || palette.apples;
+
+      return `
+        <svg viewBox="0 0 360 118" class="w-full max-w-md mx-auto rounded-2xl border-2" style="background:${cfg.bg}; border-color:${cfg.border}">
+          <rect x="14" y="16" width="142" height="86" rx="16" fill="#FFFFFF" stroke="${cfg.border}" stroke-width="2.5"/>
+          <text x="85" y="45" text-anchor="middle" font-size="28">${cfg.icon}</text>
+          <text x="85" y="74" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">${a}</text>
+          <text x="85" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">المجموعة الأولى (${cfg.title})</text>
+
+          <circle cx="180" cy="59" r="18" fill="${cfg.border}"/>
+          <text x="180" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">+</text>
+
+          <rect x="204" y="16" width="142" height="86" rx="16" fill="#FFFFFF" stroke="${cfg.border}" stroke-width="2.5"/>
+          <text x="275" y="45" text-anchor="middle" font-size="28">${cfg.icon}</text>
+          <text x="275" y="74" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">${b}</text>
+          <text x="275" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">المجموعة الثانية (${cfg.title})</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. المؤثرات الصوتية عبر Web Audio API (بدون ملفات خارجية)
+     * ============================================================================
+     */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPop() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function playRegroupBundleSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const freqs = [392, 523.25, 659.25, 783.99];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = ctx.currentTime + idx * 0.07;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.14, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function playCelebrationMelody() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = ctx.currentTime + i * 0.085;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function playSoftBuzz() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.linearRampToValueAtTime(145, now + 0.24);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } catch (e) {}
+    }
+
+    /**
+     * ============================================================================
+     * 4. حالة التطبيق وحفظ البيانات في localStorage + استيراد/تصدير JSON
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'grade2_math_addition_regrouping_v1';
+
+    const DEFAULT_STATE = {
+      stars: 0,
+      streak: 0,
+      bestStreak: 0,
+      solvedIds: [],
+      customProblems: [],
+      activeSection: 'lab', // 'lab' | 'examples' | 'game1' | 'game2' | 'game3'
+      activePattern: 'all'
+    };
+
+    let state = loadState();
+
+    // حالات داخلية للمختبر والألعاب
+    let labState = {
+      a: 28,
+      b: 15,
+      step: 1, // 1: جمع الآحاد | 2: تكوين عشرة وحملها | 3: جمع العشرات والمجموع النهائي
+      bundled: false
+    };
+
+    let selectedExampleId = CURATED_PROBLEMS[0].id;
+    let exampleGuidedStep = 1; // 1..3
+
+    let game1State = null; // تحدي تكوين العشرة والحمل
+    let game2State = null; // بطل المسائل المصورة
+    let game3State = null; // سباق الجمع السريع
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const p = JSON.parse(raw);
+        const validCustoms = Array.isArray(p.customProblems)
+          ? p.customProblems.filter(item =>
+              item &&
+              Number.isInteger(item.a) && Number.isInteger(item.b) &&
+              item.a >= 10 && item.a <= 99 && item.b >= 10 && item.b <= 99 &&
+              ((item.a % 10) + (item.b % 10)) >= 10
+            )
+          : [];
+
+        return {
+          ...DEFAULT_STATE,
+          ...p,
+          stars: Number.isFinite(Number(p.stars)) ? Math.max(0, Math.floor(Number(p.stars))) : 0,
+          streak: Number.isFinite(Number(p.streak)) ? Math.max(0, Math.floor(Number(p.streak))) : 0,
+          bestStreak: Number.isFinite(Number(p.bestStreak)) ? Math.max(0, Math.floor(Number(p.bestStreak))) : 0,
+          solvedIds: Array.isArray(p.solvedIds) ? [...new Set(p.solvedIds)] : [],
+          customProblems: validCustoms
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تعذّر حفظ التقدم تلقائياً في المتصفح', '⚠️');
+      }
+      updateStatsUI();
+    }
+
+    function getAllProblems() {
+      return [...CURATED_PROBLEMS, ...state.customProblems];
+    }
+
+    function recordSuccess(problemId = null, earnedStars = 1) {
+      state.stars += earnedStars;
+      state.streak += 1;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      if (problemId && !state.solvedIds.includes(problemId)) {
+        state.solvedIds.push(problemId);
+      }
+      saveState();
+      playCelebrationMelody();
+      if (state.streak % 3 === 0) {
+        launchConfetti();
+      } else {
+        launchMiniStars();
+      }
+    }
+
+    function recordMistake() {
+      state.streak = 0;
+      saveState();
+      playSoftBuzz();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('starsCount').textContent = state.stars;
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('solvedCount').textContent = state.solvedIds.length;
+
+      const totalBank = getAllProblems().length;
+      const pct = Math.min(100, Math.round((state.solvedIds.length / Math.max(1, totalBank)) * 100));
+      document.getElementById('masteryProgressBar').style.width = `${pct}%`;
+      document.getElementById('masteryPctText').textContent = `${pct}% إتقان (${state.solvedIds.length}/${totalBank})`;
+
+      let rank = '🌱 مبتدئ في تكوين العشرات';
+      if (pct >= 80) rank = '👑 بطل الجمع مع الحمل بامتياز!';
+      else if (pct >= 45) rank = '🚀 ماهر في حمل العشرات إلى المئات!';
+      else if (pct >= 15) rank = '⭐ مستكشف نشيط للقيمة المنزلية';
+      document.getElementById('rankBadge').textContent = rank;
+    }
+
+    // تصدير واستيراد JSON
+    function exportProgressJSON() {
+      try {
+        const data = {
+          app: 'Grade2MathAdditionWithRegrouping',
+          version: '1.0',
+          exportedAt: new Date().toISOString(),
+          progress: {
+            stars: state.stars,
+            streak: state.streak,
+            bestStreak: state.bestStreak,
+            solvedIds: state.solvedIds,
+            customProblems: state.customProblems
+          }
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `grade2-addition-regrouping-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        playCelebrationMelody();
+        showToast('تم تصدير التقدم والمسائل بنجاح!', '⬇️');
+      } catch (e) {
+        showToast('حدث خطأ أثناء تصدير JSON', '⚠️');
+      }
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('importJsonInput').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const src = parsed.progress ? parsed.progress : parsed;
+          if (!src || typeof src !== 'object') throw new Error('Invalid');
+
+          state.stars = Number.isFinite(Number(src.stars)) ? Math.max(0, Math.floor(Number(src.stars))) : 0;
+          state.streak = Number.isFinite(Number(src.streak)) ? Math.max(0, Math.floor(Number(src.streak))) : 0;
+          state.bestStreak = Number.isFinite(Number(src.bestStreak)) ? Math.max(0, Math.floor(Number(src.bestStreak))) : state.streak;
+          state.solvedIds = Array.isArray(src.solvedIds) ? [...new Set(src.solvedIds)] : [];
+          if (Array.isArray(src.customProblems)) {
+            state.customProblems = src.customProblems.filter(item =>
+              item &&
+              Number.isInteger(item.a) && Number.isInteger(item.b) &&
+              item.a >= 10 && item.a <= 99 && item.b >= 10 && item.b <= 99 &&
+              ((item.a % 10) + (item.b % 10)) >= 10
+            );
+          }
+
+          saveState();
+          renderActiveSection();
+          playCelebrationMelody();
+          showToast('تم استيراد البيانات وحفظها بنجاح!', '⬆️');
+        } catch (err) {
+          playSoftBuzz();
+          showToast('تعذّر قراءة ملف JSON — تأكد من سلامة الملف', '⚠️');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      const keepCustoms = state.customProblems;
+      state = {
+        ...DEFAULT_STATE,
+        customProblems: keepCustoms,
+        activeSection: state.activeSection,
+        activePattern: state.activePattern
+      };
+      saveState();
+      closeResetModal();
+      renderActiveSection();
+      showToast('تم تصفير التقدم بنجاح', '🔄');
+    }
+
+    /**
+     * ============================================================================
+     * 5. تأثيرات الاحتفال والإشعارات
+     * ============================================================================
+     */
+    function launchMiniStars() {
+      const layer = document.getElementById('celebrationLayer');
+      const icons = ['⭐', '🌟', '🔟', '✨'];
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece text-2xl';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${12 + Math.random() * 76}%`;
+        el.style.setProperty('--dur', `${1.2 + Math.random() * 0.7}s`);
+        el.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * 360}deg`);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2100);
+      }
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('celebrationLayer');
+      const colors = ['#FF6B6B', '#FFD166', '#06D6A0', '#4EA8DE', '#845EC2'];
+      const emojis = ['⭐', '🎉', '🎊', '💯', '🌟'];
+      for (let i = 0; i < 26; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.setProperty('--dur', `${1.6 + Math.random() * 1.1}s`);
+        el.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * 720}deg`);
+        if (i % 2 === 0) {
+          el.textContent = emojis[i % emojis.length];
+          el.style.fontSize = `${20 + Math.floor(Math.random() * 10)}px`;
+        } else {
+          el.style.width = '11px';
+          el.style.height = '17px';
+          el.style.borderRadius = '4px';
+          el.style.backgroundColor = colors[i % colors.length];
+        }
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      banner.classList.add('pop-in');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => hideToast(), 3200);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 6. التنقل بين الأقسام والألعاب
+     * ============================================================================
+     */
+    function switchSection(sec) {
+      playPop();
+      state.activeSection = sec;
+      saveState();
+
+      const configs = {
+        lab: 'bg-sunny text-slate-900 border-amber-500',
+        examples: 'bg-mint text-slate-900 border-emerald-600',
+        game1: 'bg-skyplay text-white border-sky-700',
+        game2: 'bg-coral text-white border-red-700',
+        game3: 'bg-grape text-white border-purple-800'
+      };
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = 'nav-btn btn-toy bg-white text-slate-700 hover:bg-amber-50 font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 border-slate-200';
+      });
+
+      const activeBtn = document.getElementById(`tab-${sec}`);
+      if (activeBtn) {
+        activeBtn.className = `nav-btn btn-toy ${configs[sec]} font-black py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2`;
+      }
+
+      renderActiveSection();
+    }
+
+    function renderActiveSection() {
+      const stage = document.getElementById('mainStage');
+      stage.innerHTML = '';
+
+      if (state.activeSection === 'lab') {
+        renderLabSection(stage);
+      } else if (state.activeSection === 'examples') {
+        renderExamplesSection(stage);
+      } else if (state.activeSection === 'game1') {
+        renderGame1Section(stage);
+      } else if (state.activeSection === 'game2') {
+        renderGame2Section(stage);
+      } else if (state.activeSection === 'game3') {
+        renderGame3Section(stage);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. القسم ١: مختبر القيمة المنزلية والحمل التفاعلي
+     * يوضح كيف تتجمع ١٠ آحاد لتصبح عشرة واحدة وتُحمل إلى خانة العشرات
+     * ============================================================================
+     */
+    function setLabProblem(a, b) {
+      playPop();
+      labState = {
+        a,
+        b,
+        step: 1,
+        bundled: false
+      };
+      renderLabSection(document.getElementById('mainStage'));
+    }
+
+    function generateRandomCarryPair() {
+      // توليد عددين من منزلتين بحيث يكون مجموع آحادهما >= 10
+      const u1 = 2 + Math.floor(Math.random() * 8); // 2..9
+      const minU2 = Math.max(1, 10 - u1);
+      const u2 = minU2 + Math.floor(Math.random() * (10 - minU2));
+      const t1 = 1 + Math.floor(Math.random() * 7); // 1..7
+      const t2 = 1 + Math.floor(Math.random() * 2); // 1..2
+      setLabProblem(t1 * 10 + u1, t2 * 10 + u2);
+    }
+
+    function advanceLabToBundle() {
+      const onesSum = (labState.a % 10) + (labState.b % 10);
+      if (onesSum < 10) {
+        labState.step = 3;
+        labState.bundled = true;
+        playPop();
+        renderLabSection(document.getElementById('mainStage'));
+        return;
+      }
+      labState.bundled = true;
+      labState.step = 2;
+      playRegroupBundleSound();
+      launchMiniStars();
+      renderLabSection(document.getElementById('mainStage'));
+    }
+
+    function completeLabFinalSum() {
+      labState.step = 3;
+      labState.bundled = true;
+      recordSuccess(null, 1);
+      showToast(`ممتاز! ${labState.a} + ${labState.b} = ${labState.a + labState.b} (+1 ⭐)`, '🧮');
+      renderLabSection(document.getElementById('mainStage'));
+    }
+
+    function renderLabSection(container) {
+      const { a, b, step, bundled } = labState;
+      const uA = a % 10;
+      const tA = Math.floor(a / 10);
+      const uB = b % 10;
+      const tB = Math.floor(b / 10);
+
+      const totalOnesRaw = uA + uB;
+      const carryTen = totalOnesRaw >= 10 ? 1 : 0;
+      const finalOnes = bundled ? totalOnesRaw % 10 : totalOnesRaw;
+      const baseTens = tA + tB;
+      const totalTensWithCarry = baseTens + carryTen;
+      const finalHundreds = totalTensWithCarry >= 10 ? Math.floor(totalTensWithCarry / 10) : 0;
+      const finalTensDisplay = totalTensWithCarry >= 10 ? totalTensWithCarry % 10 : totalTensWithCarry;
+      const finalAnswer = a + b;
+
+      const presets = [
+        [28, 15],
+        [37, 26],
+        [49, 34],
+        [76, 28],
+        [85, 19]
+      ];
+
+      // الوحدات الظاهرة في المختبر حسب المرحلة
+      const visualOnes = step >= 3 ? finalOnes : bundled ? totalOnesRaw % 10 : totalOnesRaw;
+      const visualTens = bundled ? totalTensWithCarry : baseTens;
+      const visualHundreds = step >= 3 ? finalHundreds : 0;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-sunny shadow-md pop-in">
+          <!-- رأس المختبر وأمثلة سريعة -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+                <span>🔬</span>
+                <span>مختبر القيمة المنزلية والحمل (باليد)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                تابع كيف نجمع الآحاد أولاً، ثم نحزم ١٠ آحاد في عشرة جديدة ونحملها إلى منزلة العشرات.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${presets.map(([pa, pb]) => `
+                <button type="button" onclick="setLabProblem(${pa}, ${pb})" class="btn-toy ${
+                  a === pa && b === pb ? 'bg-sunny text-slate-900 border-amber-500' : 'bg-amber-50 text-slate-700 border-amber-200'
+                } border-2 font-black text-xs px-3 py-1.5 rounded-xl">
+                  ${pa} + ${pb}
+                </button>
+              `).join('')}
+              <button type="button" onclick="generateRandomCarryPair()" class="btn-toy bg-skyplay text-white font-black text-xs px-3.5 py-1.5 rounded-xl">
+                مسألة جديدة 🎲
+              </button>
+            </div>
+          </div>
+
+          <!-- مؤشر الخطوات الثلاث -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+            <div class="p-3 rounded-2xl border-2 ${step === 1 ? 'bg-amber-100 border-amber-500' : 'bg-emerald-50 border-mint'} font-extrabold text-xs sm:text-sm">
+              ١. جمع الآحاد: <span dir="ltr">${uA} + ${uB} = ${totalOnesRaw}</span>
+            </div>
+            <div class="p-3 rounded-2xl border-2 ${step === 2 ? 'bg-sky-100 border-skyplay' : bundled ? 'bg-emerald-50 border-mint' : 'bg-slate-50 border-slate-200'} font-extrabold text-xs sm:text-sm">
+              ٢. تكوين عشرة وحملها: <span class="text-rose-700">${carryTen ? 'حمل ١ عشرة 🎈' : 'لا يوجد حمل'}</span>
+            </div>
+            <div class="p-3 rounded-2xl border-2 ${step === 3 ? 'bg-emerald-100 border-emerald-600' : 'bg-slate-50 border-slate-200'} font-extrabold text-xs sm:text-sm">
+              ٣. جمع العشرات والمجموع: <span dir="ltr">${step >= 3 ? `${a} + ${b} = ${finalAnswer}` : '؟'}</span>
+            </div>
+          </div>
+
+          <!-- شبكة المحتوى: جدول المنازل الرأسي + رسوم القيمة المنزلية التفاعلية -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- جدول الجمع العمودي مع خانة الحمل -->
+            <div class="lg:col-span-5 bg-amber-50/70 rounded-3xl p-5 border-2 border-amber-200">
+              <div class="text-center text-sm font-black text-slate-700 mb-3">جدول المنازل الرأسي</div>
+
+              <div dir="ltr" class="max-w-[240px] mx-auto bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-xs">
+                <!-- صف الحمل (باليد) -->
+                <div class="grid grid-cols-3 text-center items-center pb-2 border-b border-dashed border-slate-200">
+                  <div class="text-[11px] font-bold text-emerald-700">مئات</div>
+                  <div class="flex flex-col items-center">
+                    <span class="text-[10px] font-bold text-sky-700">عشرات</span>
+                    <div class="mt-0.5 w-8 h-8 rounded-full flex items-center justify-center font-black text-base ${
+                      bundled && carryTen
+                        ? 'bg-coral text-white carry-bounce ring-2 ring-amber-300'
+                        : 'bg-slate-100 text-slate-400'
+                    }">
+                      ${bundled && carryTen ? carryTen : '٠'}
+                    </div>
+                  </div>
+                  <div class="text-[11px] font-bold text-rose-700">آحاد</div>
+                </div>
+
+                <!-- العدد الأول -->
+                <div class="grid grid-cols-3 text-center text-2xl sm:text-3xl font-black text-slate-900 py-2">
+                  <div class="text-slate-300">-</div>
+                  <div class="text-sky-700">${tA}</div>
+                  <div class="text-rose-600">${uA}</div>
+                </div>
+
+                <!-- العدد الثاني مع علامة الجمع -->
+                <div class="grid grid-cols-3 text-center text-2xl sm:text-3xl font-black text-slate-900 pb-3 border-b-4 border-slate-800 relative">
+                  <div class="text-slate-300">+</div>
+                  <div class="text-sky-700">${tB}</div>
+                  <div class="text-rose-600">${uB}</div>
+                </div>
+
+                <!-- المجموع النهائي -->
+                <div class="grid grid-cols-3 text-center text-2xl sm:text-3xl font-black pt-3">
+                  <div class="text-emerald-700">${step >= 3 && finalHundreds > 0 ? finalHundreds : ''}</div>
+                  <div class="text-sky-800">${step >= 3 ? finalTensDisplay : '؟'}</div>
+                  <div class="text-rose-700">${step >= 2 ? finalOnes : '؟'}</div>
+                </div>
+              </div>
+
+              <!-- أزرار التحكم بالخطوات -->
+              <div class="mt-4 flex flex-col gap-2.5">
+                ${
+                  step === 1
+                    ? `
+                      <button type="button" onclick="advanceLabToBundle()" class="btn-toy w-full bg-tangerine hover:bg-amber-500 text-white font-black py-3 px-4 rounded-2xl text-sm">
+                        🔟 احزم ١٠ آحاد واحملها إلى العشرات!
+                      </button>
+                    `
+                    : ''
+                }
+                ${
+                  step === 2
+                    ? `
+                      <button type="button" onclick="completeLabFinalSum()" class="btn-toy w-full bg-mint hover:bg-emerald-400 text-slate-900 font-black py-3 px-4 rounded-2xl text-sm">
+                        ✅ اجمع العشرات مع الحمل وأوجد المجموع
+                      </button>
+                    `
+                    : ''
+                }
+                ${
+                  step === 3
+                    ? `
+                      <div class="bg-emerald-100 border-2 border-mint text-emerald-950 rounded-2xl p-3 text-center font-black text-sm">
+                        🎉 الناتج النهائي: <span dir="ltr">${a} + ${b} = ${finalAnswer}</span>
+                      </div>
+                      <button type="button" onclick="generateRandomCarryPair()" class="btn-toy w-full bg-skyplay text-white font-black py-2.5 px-4 rounded-2xl text-sm">
+                        جرّب مثالاً آخر في المختبر ←
+                      </button>
+                    `
+                    : ''
+                }
+              </div>
+            </div>
+
+            <!-- لوحة المجسمات البصرية والرسوم التوضيحية -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-slate-50/90 rounded-3xl p-4 border-2 border-slate-200">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-sm font-black text-slate-800">🧱 مكعبات القيمة المنزلية</span>
+                  <span class="text-xs font-extrabold bg-white px-3 py-1 rounded-full border border-slate-200">
+                    ${
+                      bundled && carryTen
+                        ? 'تم تكوين حزمة عشرة جديدة ونقلها للعشرات!'
+                        : `مجموع الآحاد الآن: ${totalOnesRaw}`
+                    }
+                  </span>
+                </div>
+                ${renderPlaceValueBlocksSVG(visualOnes, visualTens, visualHundreds)}
+              </div>
+
+              <!-- شرح مبسط للطفل -->
+              <div class="bg-gradient-to-l from-amber-50 to-sky-50 rounded-2xl p-4 border-2 border-amber-200 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed">
+                <div class="font-black text-slate-900 mb-1">💬 كيف نفكّر بصوت عالٍ؟</div>
+                <p>
+                  نبدأ بمنزلة الآحاد: <strong dir="ltr">${uA} + ${uB} = ${totalOnesRaw}</strong>.
+                  ${
+                    totalOnesRaw >= 10
+                      ? `بما أن العدد <strong>${totalOnesRaw}</strong> يساوي ١٠ أو أكثر، نأخذ <strong>١٠ آحاد</strong> ونضعها في عمود عشرات واحد ونحمله (باليد) فوق العشرات، ويتبقى في الآحاد <strong>${totalOnesRaw % 10}</strong>.`
+                      : `المجموع أقل من ١٠ لذا لا نحتاج إلى حمل.`
+                  }
+                  ${
+                    step >= 3
+                      ? ` ثم نجمع العشرات: <strong dir="ltr">${tA} + ${tB}${carryTen ? ' + 1 (باليد)' : ''} = ${totalTensWithCarry}</strong> عشرات${
+                          finalHundreds > 0 ? `، أي <strong>${finalHundreds}</strong> مئة و<strong>${finalTensDisplay}</strong> عشرات` : ''
+                        }، ليصبح الناتج <strong dir="ltr">${finalAnswer}</strong>.`
+                      : ''
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 8. القسم ٢: بنك الأمثلة المتنوعة والمشروحة خطوة بخطوة + إضافة مسألة مخصصة
+     * ============================================================================
+     */
+    function getFilteredProblems() {
+      const all = getAllProblems();
+      if (state.activePattern === 'all') return all;
+      return all.filter(p => p.pattern === state.activePattern);
+    }
+
+    function selectPatternFilter(patId) {
+      playPop();
+      state.activePattern = patId;
+      saveState();
+      const list = getFilteredProblems();
+      if (list.length && !list.some(p => p.id === selectedExampleId)) {
+        selectedExampleId = list[0].id;
+      }
+      exampleGuidedStep = 1;
+      renderExamplesSection(document.getElementById('mainStage'));
+    }
+
+    function selectExampleProblem(id) {
+      playPop();
+      selectedExampleId = id;
+      exampleGuidedStep = 1;
+      renderExamplesSection(document.getElementById('mainStage'));
+    }
+
+    function setExampleStep(s) {
+      playPop();
+      exampleGuidedStep = s;
+      if (s === 3) {
+        const prob = getAllProblems().find(p => p.id === selectedExampleId);
+        if (prob && !state.solvedIds.includes(prob.id)) {
+          recordSuccess(prob.id, 1);
+        }
+      }
+      renderExamplesSection(document.getElementById('mainStage'));
+    }
+
+    function addCustomCarryProblem(event) {
+      event.preventDefault();
+      const aVal = parseInt(document.getElementById('customAInput').value, 10);
+      const bVal = parseInt(document.getElementById('customBInput').value, 10);
+      const storyVal = document.getElementById('customStoryInput').value.trim();
+
+      if (Number.isNaN(aVal) || Number.isNaN(bVal) || aVal < 10 || aVal > 99 || bVal < 10 || bVal > 99) {
+        playSoftBuzz();
+        showToast('أدخل عددين من منزلتين (بين ١٠ و٩٩)', '⚠️');
+        return;
+      }
+
+      if ((aVal % 10) + (bVal % 10) < 10) {
+        playSoftBuzz();
+        showToast('اختر عددين يكون مجموع آحادهما ١٠ أو أكثر ليتحقق الجمع مع الحمل!', '🔟');
+        return;
+      }
+
+      const newProb = {
+        id: `custom_${Date.now()}`,
+        a: aVal,
+        b: bVal,
+        pattern: ((Math.floor(aVal / 10) + Math.floor(bVal / 10) + 1) >= 10) ? 'hundreds_carry' : 'word_story',
+        theme: 'stars',
+        story: storyVal || `مسألة إضافية: أوجد ناتج جمع ${aVal} + ${bVal} مع الحمل.`
+      };
+
+      state.customProblems.push(newProb);
+      selectedExampleId = newProb.id;
+      exampleGuidedStep = 1;
+      saveState();
+      playCelebrationMelody();
+      showToast('تمت إضافة المسألة إلى البنك وحفظها في JSON!', '➕');
+      renderExamplesSection(document.getElementById('mainStage'));
+    }
+
+    function renderExamplesSection(container) {
+      const problems = getFilteredProblems();
+      const activeProb = problems.find(p => p.id === selectedExampleId) || problems[0] || CURATED_PROBLEMS[0];
+      selectedExampleId = activeProb.id;
+
+      const uA = activeProb.a % 10;
+      const tA = Math.floor(activeProb.a / 10);
+      const uB = activeProb.b % 10;
+      const tB = Math.floor(activeProb.b / 10);
+      const onesSum = uA + uB;
+      const carry = onesSum >= 10 ? 1 : 0;
+      const remOnes = onesSum % 10;
+      const tensSum = tA + tB + carry;
+      const hundredsOut = tensSum >= 10 ? Math.floor(tensSum / 10) : 0;
+      const tensOut = tensSum >= 10 ? tensSum % 10 : tensSum;
+      const sum = activeProb.a + activeProb.b;
+
+      const patternChipsHtml = PATTERNS.map(pat => {
+        const active = state.activePattern === pat.id;
+        return `
+          <button type="button" onclick="selectPatternFilter('${pat.id}')" class="btn-toy shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black border-2 ${
+            active ? 'bg-mint text-slate-900 border-emerald-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
+          }">
+            <span>${pat.icon}</span>
+            <span>${pat.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const problemButtonsHtml = problems.map((p, idx) => {
+        const isSel = p.id === activeProb.id;
+        const isSolved = state.solvedIds.includes(p.id);
+        return `
+          <button
+            type="button"
+            onclick="selectExampleProblem('${p.id}')"
+            dir="ltr"
+            class="btn-toy px-3.5 py-2 rounded-2xl text-sm font-black border-2 flex items-center gap-1.5 ${
+              isSel
+                ? 'bg-sunny text-slate-900 border-amber-500'
+                : isSolved
+                  ? 'bg-emerald-50 text-emerald-900 border-mint'
+                  : 'bg-white text-slate-800 border-slate-200 hover:bg-amber-50'
+            }"
+          >
+            <span>${p.a} + ${p.b}</span>
+            ${isSolved ? '<span class="text-xs">✓</span>' : `<span class="text-[11px] text-slate-400">#${idx + 1}</span>`}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5 pop-in">
+          <!-- شريط تصفية الأنماط وقائمة الأمثلة -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-mint shadow-xs">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                <span>📖</span>
+                <span>بنك الأمثلة المتنوعة (${problems.length} مسألة)</span>
+              </h2>
+              <span class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">
+                اختر مسألة واستعرض خطوات الحل
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+              ${patternChipsHtml}
+            </div>
+
+            <div class="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-1">
+              ${problemButtonsHtml}
+            </div>
+          </div>
+
+          <!-- بطاقة الشرح التفصيلي للمسألة المختارة -->
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-mint shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div dir="ltr" class="text-2xl sm:text-3xl font-black bg-amber-100 text-slate-900 px-4 py-1.5 rounded-2xl border-2 border-amber-300">
+                ${activeProb.a} + ${activeProb.b} = ${exampleGuidedStep >= 3 ? sum : '؟'}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="setExampleStep(1)" class="btn-toy px-3 py-1.5 rounded-xl text-xs font-black border-2 ${exampleGuidedStep === 1 ? 'bg-sunny border-amber-500' : 'bg-slate-100 border-slate-200'}">الخطوة ١</button>
+                <button type="button" onclick="setExampleStep(2)" class="btn-toy px-3 py-1.5 rounded-xl text-xs font-black border-2 ${exampleGuidedStep === 2 ? 'bg-sunny border-amber-500' : 'bg-slate-100 border-slate-200'}">الخطوة ٢</button>
+                <button type="button" onclick="setExampleStep(3)" class="btn-toy px-3 py-1.5 rounded-xl text-xs font-black border-2 ${exampleGuidedStep === 3 ? 'bg-mint border-emerald-600' : 'bg-slate-100 border-slate-200'}">الخطوة ٣ (الحل)</button>
+              </div>
+            </div>
+
+            <!-- القصة المصورة -->
+            <div class="bg-amber-50/60 rounded-3xl p-4 border-2 border-amber-200 mb-5">
+              <p class="text-center text-sm sm:text-base font-extrabold text-slate-800 mb-3">${activeProb.story}</p>
+              ${renderThemeSceneSVG(activeProb.theme, activeProb.a, activeProb.b)}
+            </div>
+
+            <!-- الخطوات الثلاث المفصلة -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+              <div class="p-4 rounded-2xl border-2 ${exampleGuidedStep >= 1 ? 'bg-rose-50/80 border-coral' : 'bg-slate-50 border-slate-200'}">
+                <div class="text-xs font-black text-rose-700 mb-1">الخطوة ١: جمع الآحاد</div>
+                <div dir="ltr" class="text-xl font-black text-slate-900 mb-1">${uA} + ${uB} = ${onesSum}</div>
+                <p class="text-xs font-bold text-slate-600">نجمع آحاد العدد الأول (${uA}) مع آحاد العدد الثاني (${uB}).</p>
+              </div>
+
+              <div class="p-4 rounded-2xl border-2 ${exampleGuidedStep >= 2 ? 'bg-sky-50/90 border-skyplay' : 'bg-slate-50 border-slate-200'}">
+                <div class="text-xs font-black text-sky-800 mb-1">الخطوة ٢: تكوين عشرة وحملها</div>
+                <div class="text-base font-black text-slate-900 mb-1">
+                  ${exampleGuidedStep >= 2 ? `نحمل <span class="text-coral">${carry}</span> عشرة، ويبقى <span class="text-rose-700">${remOnes}</span> آحاد` : 'اضغط الخطوة ٢ لكشف الحمل'}
+                </div>
+                <p class="text-xs font-bold text-slate-600">كل ١٠ آحاد تصبح حزمة عشرة واحدة تُحمل إلى خانة العشرات.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl border-2 ${exampleGuidedStep >= 3 ? 'bg-emerald-50 border-mint' : 'bg-slate-50 border-slate-200'}">
+                <div class="text-xs font-black text-emerald-800 mb-1">الخطوة ٣: جمع العشرات والمجموع</div>
+                <div dir="ltr" class="text-xl font-black text-slate-900 mb-1">
+                  ${exampleGuidedStep >= 3 ? `${tA} + ${tB} + ${carry} = ${tensSum} → ${sum}` : '؟'}
+                </div>
+                <p class="text-xs font-bold text-slate-600">
+                  ${
+                    hundredsOut > 0
+                      ? `تجاوزت العشرات ١٠ فتكوّنت ${hundredsOut} مئة و${tensOut} عشرات!`
+                      : 'نجمع عشرات العددين مع العشرة المحمولة للحصول على الناتج.'
+                  }
+                </p>
+              </div>
+            </div>
+
+            <!-- مكعبات التوضيح للخطوة الحالية -->
+            ${renderPlaceValueBlocksSVG(
+              exampleGuidedStep === 1 ? onesSum : remOnes,
+              exampleGuidedStep === 1 ? (tA + tB) : tensSum,
+              exampleGuidedStep >= 3 ? hundredsOut : 0
+            )}
+          </div>
+
+          <!-- نموذج إضافة مسألة جمع مع الحمل مخصصة وحفظها في JSON -->
+          <form onsubmit="addCustomCarryProblem(event)" class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-skyplay shadow-xs">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+              <span>➕</span>
+              <span>أضف مسألة جمع مع الحمل خاصة بك (تُحفظ تلقائياً وفي JSON)</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">العدد الأول (١٠ - ٩٩)</label>
+                <input id="customAInput" type="number" min="10" max="99" value="46" required class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 font-black text-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">العدد الثاني (١٠ - ٩٩)</label>
+                <input id="customBInput" type="number" min="10" max="99" value="27" required class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 font-black text-slate-900" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">نص المسألة أو القصة (اختياري)</label>
+                <div class="flex gap-2">
+                  <input id="customStoryInput" type="text" placeholder="مثال: مع مريم ٤٦ طابعاً واشترت ٢٧ طابعاً..." class="flex-1 px-3.5 py-2 rounded-xl border-2 border-slate-200 font-bold text-sm" />
+                  <button type="submit" class="btn-toy bg-skyplay text-white font-black px-4 py-2 rounded-xl text-sm shrink-0">
+                    إضافة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 9. اللعبة ١: تحدي تكوين العشرة والحمل (Carry-Over Lab Challenge)
+     * يجمع الطالب الآحاد، يضغط لحزم ١٠ آحاد في عشرة، ثم يدخل المجموع النهائي
+     * ============================================================================
+     */
+    function initGame1Round() {
+      const pool = getAllProblems();
+      const prob = pool[Math.floor(Math.random() * pool.length)];
+      game1State = {
+        prob,
+        bundledTen: false,
+        userAnswer: '',
+        solved: false,
+        feedback: ''
+      };
+    }
+
+    function bundleTenInGame1() {
+      if (!game1State || game1State.bundledTen) return;
+      const onesSum = (game1State.prob.a % 10) + (game1State.prob.b % 10);
+      if (onesSum < 10) {
+        showToast('في هذه المسألة مجموع الآحاد أقل من ١٠ فلا حاجة لحزم عشرة', '💡');
+        game1State.bundledTen = true;
+        renderGame1Section(document.getElementById('mainStage'));
+        return;
+      }
+      game1State.bundledTen = true;
+      playRegroupBundleSound();
+      launchMiniStars();
+      game1State.feedback = 'رائع! حزمت ١٠ آحاد في عشرة واحدة وحملتها إلى العشرات.';
+      renderGame1Section(document.getElementById('mainStage'));
+    }
+
+    function submitGame1Answer(event) {
+      event.preventDefault();
+      if (!game1State || game1State.solved) return;
+      const inputEl = document.getElementById('game1AnswerInput');
+      const val = parseInt(inputEl.value, 10);
+      const expected = game1State.prob.a + game1State.prob.b;
+      const onesSum = (game1State.prob.a % 10) + (game1State.prob.b % 10);
+
+      if (onesSum >= 10 && !game1State.bundledTen) {
+        playSoftBuzz();
+        game1State.feedback = 'تذكّر أولاً أن تضغط على زر «حزم ١٠ آحاد في عشرة» لتوضيح الحمل!';
+        renderGame1Section(document.getElementById('mainStage'));
+        return;
+      }
+
+      if (val === expected) {
+        game1State.solved = true;
+        game1State.userAnswer = val;
+        game1State.feedback = `🎉 أحسنت يا بطل! ${game1State.prob.a} + ${game1State.prob.b} = ${expected} (+2 ⭐)`;
+        recordSuccess(game1State.prob.id, 2);
+        showToast('إجابة صحيحة! ربحت نجمتين ⭐⭐', '🧩');
+      } else {
+        playSoftBuzz();
+        recordMistake();
+        game1State.feedback = `😅 ليست ${Number.isNaN(val) ? 'النتيجة' : val} — راجع جمع الآحاد مع الحمل وجرّب مرة أخرى.`;
+        const box = document.getElementById('game1Card');
+        if (box) {
+          box.classList.add('shake-buzz');
+          setTimeout(() => box.classList.remove('shake-buzz'), 420);
+        }
+      }
+      renderGame1Section(document.getElementById('mainStage'));
+    }
+
+    function nextGame1Round() {
+      playPop();
+      initGame1Round();
+      renderGame1Section(document.getElementById('mainStage'));
+    }
+
+    function renderGame1Section(container) {
+      if (!game1State) initGame1Round();
+      const { prob, bundledTen, solved, feedback, userAnswer } = game1State;
+      const uA = prob.a % 10;
+      const tA = Math.floor(prob.a / 10);
+      const uB = prob.b % 10;
+      const tB = Math.floor(prob.b / 10);
+      const onesSum = uA + uB;
+      const needsCarry = onesSum >= 10;
+
+      container.innerHTML = `
+        <div id="game1Card" class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-skyplay shadow-md pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>🧩</span>
+              <span>لعبة ١: تحدي تكوين العشرة والحمل</span>
+            </span>
+            <span class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+              🔥 سلسلة: ${state.streak}
+            </span>
+          </div>
+
+          <!-- المسألة -->
+          <div class="bg-sky-50/70 rounded-3xl p-5 border-2 border-sky-200 text-center mb-5">
+            <div dir="ltr" class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">
+              ${prob.a} + ${prob.b} = ?
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 mb-4">
+              الآحاد: <strong dir="ltr">${uA} + ${uB} = ${onesSum}</strong> • العشرات: <strong dir="ltr">${tA} + ${tB}</strong>
+            </p>
+
+            ${renderPlaceValueBlocksSVG(
+              bundledTen && needsCarry ? onesSum % 10 : onesSum,
+              bundledTen && needsCarry ? tA + tB + 1 : tA + tB,
+              0
+            )}
+
+            ${
+              needsCarry && !bundledTen
+                ? `
+                  <button type="button" onclick="bundleTenInGame1()" class="btn-toy mt-4 bg-tangerine hover:bg-amber-500 text-white font-black px-5 py-2.5 rounded-2xl text-sm">
+                    🔟 حزم ١٠ آحاد في عشرة وحملها الآن!
+                  </button>
+                `
+                : `
+                  <div class="mt-3 inline-block bg-emerald-100 text-emerald-900 text-xs font-black px-3.5 py-1.5 rounded-full">
+                    ${needsCarry ? '✓ تم حمل ١ عشرة إلى خانة العشرات' : '✓ لا يوجد حمل في هذه المسألة'}
+                  </div>
+                `
+            }
+          </div>
+
+          <!-- إدخال الناتج النهائي -->
+          <form onsubmit="submitGame1Answer(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <label for="game1AnswerInput" class="text-sm sm:text-base font-black text-slate-800">اكتب المجموع النهائي:</label>
+            <input
+              id="game1AnswerInput"
+              type="number"
+              min="1"
+              max="250"
+              value="${solved ? userAnswer : ''}"
+              ${solved ? 'disabled' : ''}
+              placeholder="؟"
+              required
+              class="w-32 text-center text-2xl font-black py-2.5 px-3 rounded-2xl border-3 border-skyplay bg-white text-slate-900"
+            />
+            ${
+              !solved
+                ? `
+                  <button type="submit" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black py-3 px-6 rounded-2xl text-sm sm:text-base">
+                    تحقق من الإجابة ✓
+                  </button>
+                `
+                : `
+                  <button type="button" onclick="nextGame1Round()" class="btn-toy bg-sunny hover:bg-amber-300 text-slate-900 font-black py-3 px-6 rounded-2xl text-sm sm:text-base">
+                    التحدي التالي ←
+                  </button>
+                `
+            }
+          </form>
+
+          ${
+            feedback
+              ? `
+                <div class="mt-5 p-3.5 rounded-2xl ${
+                  solved ? 'bg-emerald-50 border-2 border-mint text-emerald-950' : 'bg-amber-50 border-2 border-sunny text-slate-800'
+                } text-center font-black text-sm pop-in">
+                  ${feedback}
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 10. اللعبة ٢: بطل المسائل المصورة (Picture Story & Number Match)
+     * قصص مصورة بالـ SVG مع تلميح واختيارات أو إدخال الناتج
+     * ============================================================================
+     */
+    function initGame2Round() {
+      const pool = getAllProblems();
+      const prob = pool[Math.floor(Math.random() * pool.length)];
+      const answer = prob.a + prob.b;
+
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const offset = [-10, -2, +2, +10, -1, +1][Math.floor(Math.random() * 6)];
+        const candidate = answer + offset;
+        if (candidate > 10 && candidate !== answer) {
+          distractors.add(candidate);
+        }
+      }
+
+      const choices = shuffleArray([answer, ...distractors]);
+      game2State = {
+        prob,
+        answer,
+        choices,
+        showHint: false,
+        answered: false,
+        picked: null
+      };
+    }
+
+    function toggleGame2Hint() {
+      if (!game2State) return;
+      playPop();
+      game2State.showHint = !game2State.showHint;
+      renderGame2Section(document.getElementById('mainStage'));
+    }
+
+    function chooseGame2Option(val) {
+      if (!game2State || game2State.answered) return;
+      game2State.picked = val;
+      if (val === game2State.answer) {
+        game2State.answered = true;
+        recordSuccess(game2State.prob.id, 1);
+        showToast('إجابة ممتازة في المسألة المصورة! +1 ⭐', '🍎');
+      } else {
+        recordMistake();
+        const card = document.getElementById('game2Card');
+        if (card) {
+          card.classList.add('shake-buzz');
+          setTimeout(() => card.classList.remove('shake-buzz'), 420);
+        }
+        showToast('جرّب خياراً آخر أو اضغط على «تلميح 💡»', '😊');
+      }
+      renderGame2Section(document.getElementById('mainStage'));
+    }
+
+    function nextGame2Round() {
+      playPop();
+      initGame2Round();
+      renderGame2Section(document.getElementById('mainStage'));
+    }
+
+    function renderGame2Section(container) {
+      if (!game2State) initGame2Round();
+      const { prob, answer, choices, showHint, answered, picked } = game2State;
+      const uSum = (prob.a % 10) + (prob.b % 10);
+      const tSum = Math.floor(prob.a / 10) + Math.floor(prob.b / 10);
+
+      container.innerHTML = `
+        <div id="game2Card" class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-coral shadow-md pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>🍎</span>
+              <span>لعبة ٢: بطل المسائل المصورة</span>
+            </span>
+            <button type="button" onclick="toggleGame2Hint()" class="btn-toy bg-sunny hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-2xl">
+              💡 ${showHint ? 'إخفاء التلميح' : 'تلميح'}
+            </button>
+          </div>
+
+          <!-- نص القصة والمشهد المصور -->
+          <div class="bg-rose-50/50 rounded-3xl p-4 sm:p-5 border-2 border-rose-200 mb-5 text-center">
+            <p class="text-base sm:text-lg font-black text-slate-900 mb-3 leading-relaxed">${prob.story}</p>
+            ${renderThemeSceneSVG(prob.theme, prob.a, prob.b)}
+
+            ${
+              showHint
+                ? `
+                  <div class="mt-3.5 bg-white border-2 border-sunny rounded-2xl p-3 text-xs sm:text-sm font-extrabold text-slate-700 pop-in">
+                    💡 تلميح: اجمع الآحاد <span dir="ltr">(${prob.a % 10} + ${prob.b % 10} = ${uSum})</span> واحمل العشرة إلى العشرات <span dir="ltr">(${Math.floor(prob.a / 10)} + ${Math.floor(prob.b / 10)} + 1 = ${tSum + 1})</span>.
+                  </div>
+                `
+                : ''
+            }
+          </div>
+
+          <!-- خيارات الإجابة الأربعة -->
+          <div class="grid grid-cols-2 gap-3.5">
+            ${choices.map(num => {
+              let btnStyle = 'bg-amber-50 hover:bg-sunny text-slate-900 border-amber-300';
+              if (answered && num === answer) {
+                btnStyle = 'bg-mint text-slate-900 border-emerald-600';
+              } else if (!answered && picked === num) {
+                btnStyle = 'bg-rose-100 text-rose-900 border-coral';
+              }
+              return `
+                <button
+                  type="button"
+                  ${answered ? 'disabled' : ''}
+                  onclick="chooseGame2Option(${num})"
+                  dir="ltr"
+                  class="btn-toy ${btnStyle} border-3 rounded-2xl py-4 px-5 text-2xl sm:text-3xl font-black"
+                >
+                  ${num}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${
+            answered
+              ? `
+                <div class="mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-mint flex flex-col sm:flex-row items-center justify-between gap-3 pop-in">
+                  <div class="font-black text-emerald-900 text-sm sm:text-base">
+                    🌟 رائع! <span dir="ltr">${prob.a} + ${prob.b} = ${answer}</span> (+1 ⭐)
+                  </div>
+                  <button type="button" onclick="nextGame2Round()" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm">
+                    قصة مصورة جديدة ←
+                  </button>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 11. اللعبة ٣: سباق الجمع السريع (Speed / Sprint Regrouping Quiz)
+     * جولة من ٦ مسائل متنوعة مع شريط تقدم، وضع هادئ أو سريع، وملخص ختامي
+     * ============================================================================
+     */
+    const SPRINT_TOTAL = 6;
+
+    function startNewSprint(timedMode = false) {
+      playPop();
+      const pool = shuffleArray(getAllProblems());
+      const questions = [];
+      for (let i = 0; i < SPRINT_TOTAL; i++) {
+        const base = pool[i % pool.length];
+        const ans = base.a + base.b;
+        const opts = shuffleArray([
+          ans,
+          ans + 10,
+          Math.max(11, ans - 10),
+          ans + (Math.random() > 0.5 ? 2 : -2)
+        ]);
+        // ضمان تفرد الخيارات الأربعة
+        const uniqueOpts = [...new Set(opts)];
+        while (uniqueOpts.length < 4) {
+          uniqueOpts.push(ans + uniqueOpts.length + 1);
+        }
+        game3State = game3State || {};
+        questions.push({
+          id: base.id,
+          a: base.a,
+          b: base.b,
+          ans,
+          options: shuffleArray(uniqueOpts.slice(0, 4))
+        });
+      }
+
+      game3State = {
+        timedMode,
+        questions,
+        index: 0,
+        correctInRound: 0,
+        starsEarnedInRound: 0,
+        finished: false,
+        answeredCurrent: false,
+        lastPicked: null
+      };
+      renderGame3Section(document.getElementById('mainStage'));
+    }
+
+    function answerSprintQuestion(chosenVal) {
+      if (!game3State || game3State.finished || game3State.answeredCurrent) return;
+      const q = game3State.questions[game3State.index];
+      game3State.answeredCurrent = true;
+      game3State.lastPicked = chosenVal;
+
+      if (chosenVal === q.ans) {
+        game3State.correctInRound += 1;
+        game3State.starsEarnedInRound += 1;
+        recordSuccess(q.id, 1);
+      } else {
+        recordMistake();
+      }
+      renderGame3Section(document.getElementById('mainStage'));
+    }
+
+    function nextSprintStep() {
+      if (!game3State) return;
+      playPop();
+      if (game3State.index + 1 >= game3State.questions.length) {
+        game3State.finished = true;
+        playCelebrationMelody();
+        launchConfetti();
+      } else {
+        game3State.index += 1;
+        game3State.answeredCurrent = false;
+        game3State.lastPicked = null;
+      }
+      renderGame3Section(document.getElementById('mainStage'));
+    }
+
+    function renderGame3Section(container) {
+      if (!game3State) startNewSprint(false);
+      const g = game3State;
+
+      // ملخص نهاية الجولة
+      if (g.finished) {
+        container.innerHTML = `
+          <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border-4 border-grape shadow-md text-center pop-in">
+            <div class="text-6xl mb-3">🏆</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">أنهيت جولة سباق الجمع!</h2>
+            <p class="text-sm sm:text-base font-bold text-slate-600 mb-6">
+              أجبت بشكل صحيح على <strong class="text-grape">${g.correctInRound}</strong> من أصل <strong class="text-slate-900">${g.questions.length}</strong> مسائل مع الحمل.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto mb-6">
+              <div class="bg-amber-50 border-2 border-sunny rounded-2xl p-3">
+                <div class="text-xs font-bold text-amber-800">نجوم الجولة</div>
+                <div class="text-2xl font-black text-amber-600">+${g.starsEarnedInRound} ⭐</div>
+              </div>
+              <div class="bg-purple-50 border-2 border-grape rounded-2xl p-3">
+                <div class="text-xs font-bold text-purple-900">الدقة</div>
+                <div class="text-2xl font-black text-grape">${Math.round((g.correctInRound / g.questions.length) * 100)}%</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="startNewSprint(false)" class="btn-toy bg-grape hover:bg-purple-600 text-white font-black px-6 py-3 rounded-2xl text-sm sm:text-base">
+                جولة جديدة (هادئة) ⚡
+              </button>
+              <button type="button" onclick="startNewSprint(true)" class="btn-toy bg-sunny hover:bg-amber-300 text-slate-900 font-black px-6 py-3 rounded-2xl text-sm sm:text-base">
+                جولة تحدٍّ سريعة 🔥
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = g.questions[g.index];
+      const progressPct = Math.round(((g.index + (g.answeredCurrent ? 1 : 0)) / g.questions.length) * 100);
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border-4 border-grape shadow-md pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">
+              <span>⚡</span>
+              <span>لعبة ٣: سباق الجمع السريع</span>
+            </span>
+            <div class="flex items-center gap-2 text-xs font-black">
+              <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+                السؤال ${g.index + 1} من ${g.questions.length}
+              </span>
+              <button type="button" onclick="startNewSprint(${!g.timedMode})" class="btn-toy bg-amber-50 text-slate-700 border border-amber-300 px-3 py-1 rounded-full">
+                ${g.timedMode ? 'وضع تحدٍّ 🔥' : 'وضع هادئ 🌿'}
+              </button>
+            </div>
+          </div>
+
+          <!-- شريط تقدم الجولة -->
+          <div class="w-full h-3 bg-purple-100 rounded-full overflow-hidden mb-5">
+            <div class="h-full bg-gradient-to-l from-grape to-skyplay transition-all duration-300" style="width:${progressPct}%"></div>
+          </div>
+
+          <!-- بطاقة المسألة السريعة -->
+          <div class="bg-purple-50/70 rounded-3xl p-6 border-2 border-purple-200 text-center mb-6">
+            <div class="text-xs font-extrabold text-purple-800 mb-1">احسب المجموع مع الحمل بأسرع ما يمكنك:</div>
+            <div dir="ltr" class="text-4xl sm:text-5xl font-black text-slate-900">
+              ${q.a} + ${q.b} = ${g.answeredCurrent ? q.ans : '؟'}
+            </div>
+          </div>
+
+          <!-- الخيارات الأربعة -->
+          <div class="grid grid-cols-2 gap-3.5">
+            ${q.options.map(opt => {
+              let cls = 'bg-purple-50 hover:bg-purple-100 text-slate-900 border-purple-300';
+              if (g.answeredCurrent) {
+                if (opt === q.ans) cls = 'bg-mint text-slate-900 border-emerald-600';
+                else if (opt === g.lastPicked) cls = 'bg-rose-100 text-rose-900 border-coral';
+              }
+              return `
+                <button
+                  type="button"
+                  ${g.answeredCurrent ? 'disabled' : ''}
+                  onclick="answerSprintQuestion(${opt})"
+                  dir="ltr"
+                  class="btn-toy ${cls} border-3 rounded-2xl py-4 px-5 text-2xl sm:text-3xl font-black"
+                >
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${
+            g.answeredCurrent
+              ? `
+                <div class="mt-5 p-4 rounded-2xl ${
+                  g.lastPicked === q.ans ? 'bg-emerald-50 border-2 border-mint text-emerald-950' : 'bg-rose-50 border-2 border-coral text-rose-950'
+                } flex flex-col sm:flex-row items-center justify-between gap-3 pop-in">
+                  <div class="font-black text-sm sm:text-base">
+                    ${
+                      g.lastPicked === q.ans
+                        ? `⚡ ممتاز! <span dir="ltr">${q.a} + ${q.b} = ${q.ans}</span> (+1 ⭐)`
+                        : `💡 الإجابة الصحيحة هي <strong dir="ltr">${q.ans}</strong> لأن <span dir="ltr">${q.a} + ${q.b} = ${q.ans}</span>`
+                    }
+                  </div>
+                  <button type="button" onclick="nextSprintStep()" class="btn-toy bg-mint hover:bg-emerald-400 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm shrink-0">
+                    ${g.index + 1 >= g.questions.length ? 'عرض النتيجة 🏆' : 'السؤال التالي ←'}
+                  </button>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 12. دوال مساعدة وبدء التشغيل
+     * ============================================================================
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStatsUI();
+      switchSection(state.activeSection || 'lab');
+    });
+  </script>
+</body>
+</html>
